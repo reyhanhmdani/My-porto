@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -38,19 +38,22 @@ export default function TechnicalStandards() {
 
   useGSAP(
     () => {
-      gsap.from(".standard-item", {
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top 92%",
-          toggleActions: "play none none none",
-          once: true,
-        },
-        y: 20,
-        opacity: 0,
-        stagger: 0.06,
-        duration: 0.5,
-        ease: "power2.out",
-        clearProps: "all",
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(".standard-item", {
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: "top 92%",
+            toggleActions: "play none none none",
+            once: true,
+          },
+          opacity: 0,
+          stagger: 0.04,
+          duration: 0.4,
+          ease: "power2.out",
+          clearProps: "opacity",
+        });
       });
     },
     { scope: containerRef }
@@ -59,7 +62,7 @@ export default function TechnicalStandards() {
   return (
     <div
       ref={containerRef}
-      className="w-full bg-[#EAE7E1] text-[#0A0A0A] border-b border-black/10 py-6 sm:py-8 select-none"
+      className="w-full bg-[#EAE7E1] text-[#0A0A0A] border-b border-black/10 py-6 sm:py-8"
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 sm:gap-6 lg:gap-8">
         {STANDARDS.map((std, idx) => (
@@ -69,8 +72,8 @@ export default function TechnicalStandards() {
               idx === 4 ? "col-span-2 sm:col-span-1" : ""
             }`}
           >
-            <div className="w-8 h-8 rounded border border-black/20 flex items-center justify-center shrink-0 text-[#0A0A0A] text-sm mt-0.5">
-              <i className={std.icon}></i>
+            <div className="w-8 h-8 rounded-sm border border-[#B53B19]/30 bg-white/40 flex items-center justify-center shrink-0 text-[#B53B19] text-sm mt-0.5">
+              <i className={std.icon} aria-hidden="true"></i>
             </div>
             <div className="space-y-0.5">
               <h4 className="font-mono text-[11px] font-bold tracking-wider uppercase text-[#0A0A0A]">

@@ -1,10 +1,9 @@
-import React from "react";
-
 const TECHNOLOGIES = [
   { name: "Go (Golang)", file: "go" },
   { name: "Laravel", file: "laravel" },
   { name: "PHP", file: "php" },
   { name: "React", file: "react" },
+  { name: "Next.js", file: "next" },
   { name: "TypeScript", file: "typeScript" },
   { name: "PostgreSQL", file: "postgresql" },
   { name: "MySQL", file: "mysql" },

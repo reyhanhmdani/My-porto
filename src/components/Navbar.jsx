@@ -1,9 +1,6 @@
-import React, { useState, useEffect } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useState, useEffect, useRef } from "react";
 import { CV_URL } from "../constants/links";
-
-gsap.registerPlugin(ScrollTrigger);
+import { scrollToSection } from "../utils/scrollToSection";
 
 const NAV_ITEMS = [
   { label: "Home", shortLabel: "Home", href: "#home", id: "home" },
@@ -17,38 +14,41 @@ const NAV_ITEMS = [
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
   const [showFloatingNav, setShowFloatingNav] = useState(false);
+  const progressBarRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      // Show floating navbar when scrolled past the top hero banner
-      setShowFloatingNav(window.scrollY > 320);
+      const scrollY = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      const maxScroll = Math.max(1, docHeight - windowHeight);
 
-      // Top of page boundary
-      if (window.scrollY < 120) {
+      // Update global scroll progress hairline directly on DOM node (zero re-render)
+      if (progressBarRef.current) {
+        const ratio = Math.min(1, Math.max(0, scrollY / maxScroll));
+        progressBarRef.current.style.transform = `scaleX(${ratio})`;
+      }
+
+      setShowFloatingNav(scrollY > 300);
+
+      if (scrollY < 120) {
         setActiveSection("home");
         return;
       }
 
-      // Bottom of page boundary: force contact
-      const windowHeight = window.innerHeight;
-      const docHeight = document.documentElement.scrollHeight;
-      if (windowHeight + window.scrollY >= docHeight - 60) {
+      if (windowHeight + scrollY >= docHeight - 60) {
         setActiveSection("contact");
         return;
       }
 
-      // Accurate viewport bounding rect scroll spy
       const triggerY = windowHeight * 0.38;
       const sections = ["contact", "experience", "projects", "stack", "profile", "home"];
 
       for (const sec of sections) {
         const el = document.getElementById(sec);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= triggerY) {
-            setActiveSection(sec);
-            break;
-          }
+        if (el && el.getBoundingClientRect().top <= triggerY) {
+          setActiveSection(sec);
+          break;
         }
       }
     };
@@ -61,29 +61,28 @@ export default function Navbar() {
 
   const handleNavClick = (e, href) => {
     e.preventDefault();
-    const targetId = href.replace("#", "");
-    const element = document.getElementById(targetId);
-    if (element) {
-      if (targetId === "home") {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else {
-        const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-        // Consistent scroll offset buffer
-        window.scrollTo({ top: elementPosition - 20, behavior: "smooth" });
-      }
-      setTimeout(() => {
-        ScrollTrigger.refresh();
-      }, 150);
-      setTimeout(() => {
-        ScrollTrigger.refresh();
-      }, 500);
-    }
+    const targetId = href.replace(/^#/, "");
+    setActiveSection(targetId);
+    scrollToSection(href, { offset: targetId === "home" ? 0 : 84 });
   };
 
   return (
     <>
-      {/* 1. DESKTOP & TABLET FLOATING CAPSULE NAVBAR (STRICTLY HIDDEN ON MOBILE: hidden md:flex) */}
+      {/* TOP PRECISION SCROLL PROGRESS BAR */}
+      <div
+        aria-hidden="true"
+        className="fixed top-0 left-0 right-0 h-[2px] z-[120] pointer-events-none bg-transparent"
+      >
+        <div
+          ref={progressBarRef}
+          className="h-full w-full bg-[#D94E28] origin-left will-change-transform"
+          style={{ transform: "scaleX(0)" }}
+        />
+      </div>
+
+      {/* 1. DESKTOP & TABLET FLOATING CAPSULE NAVBAR */}
       <nav
+        aria-label="Floating navigation"
         className={`hidden md:flex fixed top-5 left-1/2 -translate-x-1/2 z-[100] transition-all duration-300 ease-in-out items-center justify-between gap-4 lg:gap-8 select-none ${
           showFloatingNav
             ? "opacity-100 translate-y-0 pointer-events-auto"
@@ -110,6 +109,7 @@ export default function Navbar() {
               <li key={item.id} className="relative flex items-center">
                 <a
                   href={item.href}
+                  aria-current={isActive ? "location" : undefined}
                   onClick={(e) => handleNavClick(e, item.href)}
                   className={`transition-colors duration-200 cursor-pointer uppercase tracking-wider px-1.5 py-0.5 ${
                     isActive ? "text-white font-bold" : "text-neutral-400 hover:text-white"
@@ -117,7 +117,7 @@ export default function Navbar() {
                 >
                   {item.label}
                   {isActive && (
-                    <span className="absolute -bottom-1 left-1.5 right-1.5 h-[2px] bg-white rounded-full shadow-[0_0_8px_#ffffff]" />
+                    <span className="absolute -bottom-1 left-1.5 right-1.5 h-[2px] bg-[#E86642] rounded-full" />
                   )}
                 </a>
               </li>
@@ -134,12 +134,13 @@ export default function Navbar() {
         >
           <span className="hidden xl:inline">DOWNLOAD </span>
           <span>CV</span>
-          <i className="fa-solid fa-arrow-down text-[9px] text-neutral-400 group-hover:text-white group-hover:translate-y-0.5 transition-all"></i>
+          <i className="fa-solid fa-arrow-down text-[9px] text-neutral-400 group-hover:text-white group-hover:translate-y-0.5 transition-all" aria-hidden="true"></i>
         </a>
       </nav>
 
-      {/* 2. MOBILE BOTTOM FLOATING DOCK (STRICTLY MOBILE ONLY: md:hidden) */}
+      {/* 2. MOBILE BOTTOM FLOATING DOCK */}
       <nav
+        aria-label="Mobile dock navigation"
         className={`md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-[100] transition-all duration-300 select-none ${
           showFloatingNav
             ? "translate-y-0 opacity-100 pointer-events-auto"
@@ -153,10 +154,11 @@ export default function Navbar() {
               <li key={item.id} className="shrink-0">
                 <a
                   href={item.href}
+                  aria-current={isActive ? "location" : undefined}
                   onClick={(e) => handleNavClick(e, item.href)}
-                  className={`px-2 sm:px-2.5 py-1 rounded-full uppercase tracking-wider transition-all duration-200 block text-center whitespace-nowrap ${
+                  className={`px-2 sm:px-2.5 py-1.5 rounded-full uppercase tracking-wider transition-all duration-200 block text-center whitespace-nowrap ${
                     isActive
-                      ? "bg-white text-black font-bold shadow-sm"
+                      ? "bg-[#C94320] text-white font-bold shadow-sm"
                       : "text-neutral-400 hover:text-white"
                   }`}
                 >
@@ -165,7 +167,7 @@ export default function Navbar() {
               </li>
             );
           })}
-          {/* Icon-only CV button to keep compact */}
+          {/* Icon-only CV button */}
           <li className="pl-1 ml-0.5 border-l border-white/15 shrink-0">
             <a
               href={CV_URL}
@@ -173,9 +175,9 @@ export default function Navbar() {
               rel="noopener noreferrer"
               aria-label="Download CV"
               title="Download CV"
-              className="px-1.5 py-1 rounded-full text-neutral-300 hover:text-white transition-colors flex items-center"
+              className="px-1.5 py-1.5 rounded-full text-neutral-300 hover:text-white transition-colors flex items-center"
             >
-              <i className="fa-solid fa-file-arrow-down text-[11px]"></i>
+              <i className="fa-solid fa-file-arrow-down text-[11px]" aria-hidden="true"></i>
             </a>
           </li>
         </ul>

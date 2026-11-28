@@ -1,8 +1,9 @@
-import React, { useRef } from "react";
+import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { LINKEDIN_URL } from "../constants/links";
+import { scrollToSection } from "../utils/scrollToSection";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,78 +12,50 @@ export default function StoryManifesto() {
 
   useGSAP(
     () => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 88%",
-          toggleActions: "play none none none",
-          once: true,
-        },
-      });
+      const mm = gsap.matchMedia();
 
-      // 1. Subtitle Tag
-      tl.from(".profile-tag", {
-        opacity: 0,
-        y: 15,
-        duration: 0.4,
-        ease: "power2.out",
-        clearProps: "all",
-      });
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 85%",
+            toggleActions: "play none none none",
+            once: true,
+          },
+        });
 
-      // 2. Bold 3-line Headline Reveal
-      tl.from(
-        ".profile-title-line",
-        {
+        tl.from(".profile-title-line", {
           yPercent: 100,
           opacity: 0,
           stagger: 0.08,
-          duration: 0.6,
+          duration: 0.65,
           ease: "power3.out",
-          clearProps: "all",
-        },
-        "-=0.2"
-      );
-
-      // 3. Narrative Text Paragraphs
-      tl.from(
-        ".profile-narrative p",
-        {
-          opacity: 0,
-          y: 15,
-          stagger: 0.08,
-          duration: 0.5,
-          ease: "power2.out",
-          clearProps: "all",
-        },
-        "-=0.3"
-      );
-
-      // 4. Action Buttons
-      tl.from(
-        ".profile-cta a",
-        {
-          opacity: 0,
-          y: 10,
-          stagger: 0.06,
-          duration: 0.4,
-          ease: "power2.out",
-          clearProps: "all",
-        },
-        "-=0.3"
-      );
-
-      // 5. Right Dossier Frame
-      tl.from(
-        ".dossier-frame",
-        {
-          opacity: 0,
-          y: 25,
-          duration: 0.6,
-          ease: "power2.out",
-          clearProps: "all",
-        },
-        "-=0.4"
-      );
+          clearProps: "transform,opacity",
+        })
+          .from(
+            [".profile-narrative p", ".profile-cta a"],
+            {
+              opacity: 0,
+              y: 12,
+              stagger: 0.06,
+              duration: 0.45,
+              ease: "power2.out",
+              clearProps: "transform,opacity",
+            },
+            "-=0.35"
+          )
+          .from(
+            ".dossier-frame",
+            {
+              opacity: 0,
+              y: 20,
+              duration: 0.6,
+              ease: "power2.out",
+              clearProps: "transform,opacity",
+            },
+            "-=0.4"
+          );
+      });
     },
     { scope: sectionRef }
   );
@@ -91,17 +64,17 @@ export default function StoryManifesto() {
     <section
       ref={sectionRef}
       id="profile"
-      className="w-full bg-[#EAE7E1] text-[#0A0A0A] py-16 sm:py-24 border-b border-black/10 select-none overflow-hidden"
+      className="w-full bg-[#EAE7E1] text-[#0A0A0A] py-16 sm:py-24 border-b border-black/10 overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         
-        {/* Left Column: Bold Editorial Narrative (Exact Mafia "THE STORY" Layout) */}
+        {/* Left Column: Editorial Narrative */}
         <div className="lg:col-span-6 space-y-6">
-          <span className="profile-tag font-mono text-xs uppercase tracking-[0.25em] text-neutral-600 block">
-            [02] THE PROFILE &amp; PHILOSOPHY
+          <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#B53B19] block">
+            Profile &amp; Philosophy
           </span>
 
-          <h2 className="font-syne font-black text-4xl sm:text-6xl md:text-7xl tracking-tighter uppercase leading-[0.9] text-[#0A0A0A]">
+          <h2 className="font-syne font-black text-[clamp(1.85rem,8.4vw,3.5rem)] lg:text-[clamp(2rem,3.6vw,3.15rem)] tracking-[-0.03em] uppercase leading-[0.94] text-[#0A0A0A]">
             <div className="overflow-hidden">
               <span className="profile-title-line block">PRECISION.</span>
             </div>
@@ -113,7 +86,7 @@ export default function StoryManifesto() {
             </div>
           </h2>
 
-          <div className="profile-narrative space-y-3 font-sans text-xs sm:text-sm text-neutral-800 leading-relaxed max-w-lg font-normal">
+          <div className="profile-narrative space-y-3 font-sans text-xs sm:text-sm text-neutral-800 leading-relaxed max-w-[60ch] font-normal">
             <p>
               Saya adalah <strong>Full-Stack Software Engineer</strong> yang berfokus pada rekayasa backend performa tinggi (<strong>Go, Gin</strong>), sistem web enterprise yang scalable (<strong>Laravel</strong>), dan antarmuka web modern yang responsif (<strong>React</strong>).
             </p>
@@ -125,9 +98,13 @@ export default function StoryManifesto() {
           <div className="profile-cta pt-2 flex flex-wrap items-center gap-3">
             <a
               href="#projects"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("#projects", { offset: 84 });
+              }}
               className="inline-block px-7 py-3.5 bg-[#0A0A0A] text-white font-mono text-xs uppercase tracking-widest font-bold rounded-sm hover:bg-neutral-800 transition-all shadow-md active:scale-95"
             >
-              EXPLORE WORKS
+              Explore Works
             </a>
             <a
               href={LINKEDIN_URL}
@@ -135,22 +112,19 @@ export default function StoryManifesto() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3.5 bg-transparent border border-black/30 text-[#0A0A0A] font-mono text-xs uppercase tracking-widest font-bold rounded-sm hover:bg-black/5 transition-all active:scale-95"
             >
-              <i className="fa-brands fa-linkedin text-sm"></i>
-              <span>LINKEDIN</span>
+              <i className="fa-brands fa-linkedin text-sm" aria-hidden="true"></i>
+              <span>LinkedIn</span>
             </a>
           </div>
         </div>
 
-        {/* Right Column: Cinematic Editorial Portrait (Using User's Real Photo with Noir Grade) */}
+        {/* Right Column: Cinematic Editorial Portrait with CSS View-Timeline Window Parallax */}
         <div className="lg:col-span-6 flex justify-center lg:justify-end">
           <div className="dossier-frame relative w-full max-w-[440px] bg-[#0A0A0A] p-2.5 sm:p-3 rounded-sm border border-black/20 shadow-2xl overflow-hidden group">
             {/* Top Dossier Meta Bar */}
             <div className="flex items-center justify-between pb-2.5 px-2 border-b border-white/10 text-neutral-400 font-mono text-[10px]">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span className="text-white font-bold tracking-wider uppercase">PROFILE DOSSIER // RH-01</span>
-              </div>
-              <span className="text-neutral-400 font-mono">INDONESIA (UTC+7)</span>
+              <span className="text-white font-bold tracking-wider uppercase">Raihan Hamdani</span>
+              <span className="text-neutral-400 font-mono">INDONESIA</span>
             </div>
 
             {/* Cinematic Portrait Frame */}
@@ -158,19 +132,19 @@ export default function StoryManifesto() {
               <img
                 src="/images/raihan-profile.jpg"
                 alt="Raihan Hamdani - Full-Stack Software Engineer"
-                className="dossier-img w-full h-full object-cover object-[center_18%] filter grayscale contrast-125 brightness-[0.80] group-hover:brightness-95 group-hover:contrast-115 group-hover:scale-[1.02] transition-all duration-700 will-change-transform"
+                className="portrait-parallax-img w-full h-full object-cover object-[center_18%] filter grayscale contrast-125 brightness-[0.82] group-hover:brightness-95 group-hover:contrast-115 transition-[filter] duration-700 will-change-transform"
               />
               {/* Cinematic Noir Vignette & Bottom Overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-black/20 pointer-events-none" />
               
               {/* Bottom Editorial Badge Overlay */}
-              <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between font-mono text-white z-10">
-                <div>
-                  <p className="text-[10px] uppercase tracking-widest text-neutral-400">Full-Stack Software Engineer</p>
-                  <h4 className="font-syne font-black text-sm sm:text-base text-white uppercase tracking-tight">Raihan Hamdani</h4>
+              <div className="absolute bottom-3.5 left-4 right-4 flex flex-wrap items-end justify-between gap-2 font-mono text-white z-10">
+                <div className="min-w-0">
+                  <p className="text-[10px] uppercase tracking-widest text-neutral-400">Full-Stack Engineer</p>
+                  <h4 className="font-syne font-black text-sm text-white uppercase tracking-tight whitespace-nowrap">Raihan Hamdani</h4>
                 </div>
-                <span className="text-[10px] px-2 py-0.5 rounded-sm bg-white/15 backdrop-blur-md border border-white/20 text-neutral-200 uppercase tracking-wider font-semibold">
-                  Go • Laravel • React
+                <span className="text-[9px] sm:text-[10px] px-2 py-0.5 rounded-sm bg-white/15 backdrop-blur-md border border-white/20 text-neutral-200 uppercase tracking-wider font-semibold whitespace-nowrap shrink-0">
+                  Go · Laravel · React
                 </span>
               </div>
             </div>

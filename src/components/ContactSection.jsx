@@ -1,5 +1,6 @@
 import { EMAIL_ADDRESS, EMAIL_URL, GITHUB_URL, LINKEDIN_URL } from "../constants/links";
 import { useCopyToClipboard } from "../hooks/useCopyToClipboard";
+import { scrollToSection } from "../utils/scrollToSection";
 
 const COPY_LABEL = { idle: "COPY EMAIL", copied: "COPIED", error: "COPY FAILED" };
 const COPY_ICON = {
@@ -11,18 +12,22 @@ const COPY_ICON = {
 export default function ContactSection() {
   const { status: copyStatus, copy } = useCopyToClipboard();
   const handleCopyEmail = () => copy(EMAIL_ADDRESS);
+  const handleSectionLink = (e, href) => {
+    e.preventDefault();
+    scrollToSection(href, { offset: 84 });
+  };
 
   return (
-    <footer id="contact" className="w-full bg-[#0A0A0A] text-white pt-16 pb-12 border-t border-white/10 select-none">
+    <footer id="contact" className="w-full bg-[#0A0A0A] text-white pt-16 pb-20 md:pb-12 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 space-y-16">
         
         {/* TOP CONTACT INVITATION BANNER */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-white/10 pb-12">
           <div className="lg:col-span-8 space-y-3">
-            <span className="font-mono text-xs text-[#A476FF] uppercase tracking-[0.25em]">
-              [06] INITIATE CONTACT
+            <span className="font-mono text-xs font-bold text-[#E86642] uppercase tracking-[0.2em]">
+              Initiate Contact
             </span>
-            <h2 className="font-sans font-black text-3xl sm:text-5xl lg:text-6xl tracking-tighter uppercase text-white leading-none">
+            <h2 className="font-syne font-black text-[clamp(1.5rem,5.2vw,3rem)] lg:text-[clamp(2.2rem,3.5vw,3.3rem)] tracking-[-0.03em] uppercase text-white leading-[0.95]">
               LET'S BUILD SOMETHING EXTRAORDINARY.
             </h2>
             <p className="font-mono text-xs sm:text-sm text-neutral-400 max-w-2xl leading-relaxed">
@@ -35,7 +40,7 @@ export default function ContactSection() {
               href={EMAIL_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3.5 bg-white text-black font-bold font-mono text-xs uppercase tracking-wider rounded-sm hover:bg-neutral-200 transition-all text-center flex items-center justify-center gap-2"
+              className="px-6 py-3.5 bg-[#C94320] hover:bg-[#DF522D] text-white font-bold font-mono text-xs uppercase tracking-wider rounded-sm transition-all text-center flex items-center justify-center gap-2 shadow-sm"
             >
               <span>SEND EMAIL</span>
               <span className="text-[10px]">▶</span>
@@ -90,7 +95,7 @@ export default function ContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Send Email"
-                className="w-8 h-8 rounded border border-white/15 hover:border-white text-[#A476FF] flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded border border-white/15 hover:border-[#E86642] text-[#E86642] flex items-center justify-center transition-colors"
               >
                 <i className="fa-regular fa-envelope text-xs"></i>
               </a>
@@ -103,10 +108,10 @@ export default function ContactSection() {
               EDITIONS
             </h4>
             <ul className="space-y-2 text-neutral-400 text-[11px]">
-              <li><a href="#projects" className="hover:text-white transition-colors">ReyClinic EMR</a></li>
-              <li><a href="#projects" className="hover:text-white transition-colors">Ayo Buat Baik</a></li>
-              <li><a href="#projects" className="hover:text-white transition-colors">Sayf El Falah</a></li>
-              <li><a href="#projects" className="hover:text-white transition-colors">Andre Raditya</a></li>
+              <li><a href="#projects" onClick={(e) => handleSectionLink(e, "#projects")} className="hover:text-white transition-colors">ReyClinic EMR</a></li>
+              <li><a href="#projects" onClick={(e) => handleSectionLink(e, "#projects")} className="hover:text-white transition-colors">Ayo Buat Baik</a></li>
+              <li><a href="#projects" onClick={(e) => handleSectionLink(e, "#projects")} className="hover:text-white transition-colors">Sayf El Falah</a></li>
+              <li><a href="#projects" onClick={(e) => handleSectionLink(e, "#projects")} className="hover:text-white transition-colors">Andre Raditya</a></li>
             </ul>
           </div>
 
@@ -116,10 +121,10 @@ export default function ContactSection() {
               DISCIPLINES
             </h4>
             <ul className="space-y-2 text-neutral-400 text-[11px]">
-              <li><a href="#stack" className="hover:text-white transition-colors">Go &amp; Gin Engine</a></li>
-              <li><a href="#stack" className="hover:text-white transition-colors">React 19 SPAs</a></li>
-              <li><a href="#stack" className="hover:text-white transition-colors">Laravel 11 APIs</a></li>
-              <li><a href="#stack" className="hover:text-white transition-colors">Postgres &amp; Docker</a></li>
+              <li><a href="#stack" onClick={(e) => handleSectionLink(e, "#stack")} className="hover:text-white transition-colors">Go &amp; Gin Engine</a></li>
+              <li><a href="#stack" onClick={(e) => handleSectionLink(e, "#stack")} className="hover:text-white transition-colors">React 19 SPAs</a></li>
+              <li><a href="#stack" onClick={(e) => handleSectionLink(e, "#stack")} className="hover:text-white transition-colors">Laravel 11 APIs</a></li>
+              <li><a href="#stack" onClick={(e) => handleSectionLink(e, "#stack")} className="hover:text-white transition-colors">Postgres &amp; Docker</a></li>
             </ul>
           </div>
 
@@ -129,10 +134,10 @@ export default function ContactSection() {
               CAREER
             </h4>
             <ul className="space-y-2 text-neutral-400 text-[11px]">
-              <li><a href="#experience" className="hover:text-white transition-colors">PT. DumbWays (B67)</a></li>
-              <li><a href="#experience" className="hover:text-white transition-colors">Sayf El Falah</a></li>
-              <li><a href="#experience" className="hover:text-white transition-colors">B_ERL Cosmetics</a></li>
-              <li><a href="#experience" className="hover:text-white transition-colors">Pondok IT</a></li>
+              <li><a href="#experience" onClick={(e) => handleSectionLink(e, "#experience")} className="hover:text-white transition-colors">PT. DumbWays (B67)</a></li>
+              <li><a href="#experience" onClick={(e) => handleSectionLink(e, "#experience")} className="hover:text-white transition-colors">Sayf El Falah</a></li>
+              <li><a href="#experience" onClick={(e) => handleSectionLink(e, "#experience")} className="hover:text-white transition-colors">B_ERL Cosmetics</a></li>
+              <li><a href="#experience" onClick={(e) => handleSectionLink(e, "#experience")} className="hover:text-white transition-colors">Pondok IT</a></li>
             </ul>
           </div>
 

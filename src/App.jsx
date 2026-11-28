@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Navbar from "./components/Navbar";
@@ -36,22 +36,21 @@ export default function App() {
     };
   }, []);
   return (
-    <div className="bg-[#0A0A0A] text-[#ededed] min-h-screen selection:bg-[#0A0A0A] selection:text-white relative overflow-x-hidden">
+    <div className="bg-[#0A0A0A] text-[#ededed] min-h-screen relative overflow-x-clip">
       
       {/* 1. FLOATING MINIMALIST NAVBAR (Fades in when scrolling past Hero) */}
       <Navbar />
 
-      {/* 2. MONUMENTAL HERO SECTION (Exact Mafia 1:1 Layout & Colors) */}
-      {/* Contains Ivory Stage + Flush Editorial Top Bar + Wide Typography + Standing Cutout */}
+      {/* 2. MONUMENTAL HERO SECTION */}
       <Hero />
 
-      {/* 3. THE PROFILE & MANIFESTO SECTION (Exact Mafia "THE STORY" 1:1 Layout - Ivory) */}
+      {/* 3. PROFILE & PHILOSOPHY SECTION (Ivory) */}
       <StoryManifesto />
 
-      {/* 4. TECHNICAL ASSURANCE STRIP (5-Item Horizontal Utility Bar - Ivory Footer for Profile) */}
+      {/* 4. TECHNICAL ASSURANCE STRIP (Ivory Footer for Profile) */}
       <TechnicalStandards />
 
-      {/* 5. NOIR 4-COLUMN CAPABILITIES STRIP (Go, React, Laravel, Postgres & DevOps - Entrance to Noir Stage) */}
+      {/* 5. NOIR 4-COLUMN CAPABILITIES STRIP (Go, React, Laravel, Postgres & DevOps) */}
       <CapabilitiesStrip />
 
       {/* 6. DEEP NOIR TECHNICAL PORTFOLIO STAGE */}
@@ -62,15 +61,15 @@ export default function App() {
           <LogoWall />
         </div>
 
-        {/* 6. CHOOSE YOUR EDITION (4-Column Projects Grid matching Mafia Game Editions) */}
+        {/* 7. STICKY EDITORIAL CASE SHOWCASE */}
         <Projects />
 
-        {/* 7. CAREER CHRONOLOGY (Sharp Noir Ledger Cards) */}
+        {/* 8. CAREER CHRONOLOGY LEDGER */}
         <ExperienceTimeline />
 
       </main>
 
-      {/* 8. EDITORIAL 5-COLUMN DIRECTORY FOOTER (Exact Mafia Bottom Footer) */}
+      {/* 9. EDITORIAL 5-COLUMN DIRECTORY FOOTER */}
       <ContactSection />
 
       {/* Vercel Speed Insights */}
