@@ -74,10 +74,10 @@ export default function CapabilitiesStrip() {
             </span>
           </div>
           <h3 className="font-sans font-bold text-sm tracking-wider uppercase text-white transition-colors">
-            REACT 19 INTERFACES
+            NEXT.JS 16 &amp; REACT 19
           </h3>
           <p className="text-xs text-neutral-400 leading-relaxed font-normal">
-            Single-page applications, Tailwind CSS, real-time client state feeds, and zero layout shift.
+            App Router full-stack platforms, Server Components, Prisma ORM, and responsive zero-shift SPAs.
           </p>
           <a
             href="#projects"

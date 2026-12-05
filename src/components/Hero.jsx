@@ -225,7 +225,7 @@ export default function Hero() {
         {/* Top Row: Thesis Statement + Location/Availability */}
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
           <p className="hero-quote font-sans text-xs sm:text-sm font-medium text-neutral-800 leading-relaxed max-w-[42ch]">
-            Full-Stack Software Engineer building high-concurrency <strong className="font-bold text-black">Go</strong> microservices, enterprise <strong className="font-bold text-black">Laravel</strong> backends, and reactive <strong className="font-bold text-black">React</strong> applications.
+            Full-Stack Software Engineer building <strong className="font-bold text-black">Next.js</strong> full-stack web apps, concurrent <strong className="font-bold text-black">Go</strong> microservices, and enterprise <strong className="font-bold text-black">Laravel</strong> backends.
           </p>
 
           <div className="hero-quote flex sm:flex-col sm:items-end justify-between gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-neutral-700 shrink-0">
@@ -248,7 +248,7 @@ export default function Hero() {
           <span className="hero-editorial-rule flex items-center gap-4 py-1 sm:py-2">
             <span className="h-[1px] flex-1 bg-black/20" aria-hidden="true" />
             <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.25em] uppercase text-[#B53B19] font-bold shrink-0">
-              Go · Laravel · React
+              Next.js · Go · Laravel
             </span>
           </span>
 

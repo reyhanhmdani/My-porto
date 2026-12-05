@@ -88,7 +88,7 @@ export default function StoryManifesto() {
 
           <div className="profile-narrative space-y-3 font-sans text-xs sm:text-sm text-neutral-800 leading-relaxed max-w-[60ch] font-normal">
             <p>
-              Saya adalah <strong>Full-Stack Software Engineer</strong> yang berfokus pada rekayasa backend performa tinggi (<strong>Go, Gin</strong>), sistem web enterprise yang scalable (<strong>Laravel</strong>), dan antarmuka web modern yang responsif (<strong>React</strong>).
+              Saya adalah <strong>Full-Stack Software Engineer</strong> yang berfokus pada pengembangan platform <strong>Next.js &amp; React</strong>, rekayasa backend performa tinggi (<strong>Go, Gin</strong>), dan sistem web enterprise yang scalable (<strong>Laravel</strong>).
             </p>
             <p className="text-neutral-700">
               Bagi saya, rekayasa perangkat lunak bukan sekadar membuat fitur berjalan, melainkan membangun arsitektur 3-tier yang kokoh, kueri database yang teroptimasi, dan integrasi real-time yang terbukti tangguh di bawah beban production nyata.
@@ -144,7 +144,7 @@ export default function StoryManifesto() {
                   <h4 className="font-syne font-black text-sm text-white uppercase tracking-tight whitespace-nowrap">Raihan Hamdani</h4>
                 </div>
                 <span className="text-[9px] sm:text-[10px] px-2 py-0.5 rounded-sm bg-white/15 backdrop-blur-md border border-white/20 text-neutral-200 uppercase tracking-wider font-semibold whitespace-nowrap shrink-0">
-                  Go · Laravel · React
+                  Next.js · Go · Laravel
                 </span>
               </div>
             </div>

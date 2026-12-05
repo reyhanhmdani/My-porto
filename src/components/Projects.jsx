@@ -4,47 +4,59 @@ import { scrollToSection } from "../utils/scrollToSection";
 
 const PROJECTS = [
   {
-    id: "reyclinic",
+    id: "karyaflow",
     num: "01",
-    title: "ReyClinic",
-    stack: "golang",
-    stackLabel: "Go 1.24 · React 19",
-    category: "Full-Stack Healthcare Management System",
-    url: "https://reyclinic.vercel.app",
-    githubUrl: "https://github.com/reyhanhmdani/Clinic_APP_BOOTCAMPS",
-    specHighlight: "10.29 MB RAM Idle Alpine Binary · Native WebSockets · 3-Tier Clean Architecture",
-    desc: "Sistem Informasi & Manajemen Klinik Medis end-to-end dengan antrean WebSocket real-time tanpa refresh, Electronic Medical Records (EMR), pemotongan stok apotek otomatis, dan integrasi kasir Midtrans QRIS.",
-    tags: ["#Golang", "#React19", "#WebSocket", "#PostgreSQL", "#Midtrans"],
+    title: "KaryaFlow",
+    stack: "nextjs",
+    stackLabel: "Next.js 16 · Prisma 7",
+    category: "Employee Portal & HRIS Platform",
+    url: "https://karyaflow.vercel.app",
+    githubUrl: "https://github.com/reyhanhmdani/KaryaFLow",
+    specHighlight: "Next.js 16 App Router · Prisma v7 PostgreSQL · Haversine 100m Geofence · A4 Payroll Engine",
+    desc: "Platform ESS & HRIS full-stack multi-role (Employee, HR Admin, Executive Read-Only) dengan presensi GPS geofence 100m & peta interaktif Leaflet/OpenStreetMap, approval cuti transaksional ($transaction), serta kalkulasi payroll deterministik lengkap dengan slip gaji A4 resmi.",
+    tags: ["#NextJS16", "#TypeScript", "#PrismaORM", "#PostgreSQL", "#Leaflet"],
     screens: [
       {
-        src: "/image/clinic_admin_1.png",
-        label: "Admin Queue",
-        caption: "Dashboard operasional & antrean pasien real-time",
+        src: "/image/karyaflow/01-login-desktop.png",
+        label: "Login Portal",
+        caption: "Split-screen workspace authentication & akses cepat demo multi-role",
         orientation: "desktop",
       },
       {
-        src: "/image/clinic_admin_2.png",
-        label: "EMR Master",
-        caption: "Database rekam medis & profil pasien terstruktur",
-        orientation: "desktop",
-      },
-      {
-        src: "/image/clinic_admin_3.png",
-        label: "QRIS Cashier",
-        caption: "Rekapitulasi kasir, faktur tagihan & pelunasan QRIS",
-        orientation: "desktop",
-      },
-      {
-        src: "/image/clinic_patient_1.png",
-        label: "Patient Portal",
-        caption: "Antarmuka mobile pasien & pendaftaran poli dokter",
+        src: "/image/karyaflow/02-emp-overview-mobile.png",
+        label: "Employee Home",
+        caption: "Ringkasan workspace karyawan, status presensi WIB & saldo cuti tahunan",
         orientation: "mobile",
       },
       {
-        src: "/image/clinic_patient_2.png",
-        label: "E-Prescription",
-        caption: "Riwayat diagnosa, rincian obat & bayar tagihan QRIS",
+        src: "/image/karyaflow/03-emp-presensi-mobile.png",
+        label: "Clock Terminal",
+        caption: "Terminal presensi jam WIB real-time dengan rekap bulanan & toleransi radius",
         orientation: "mobile",
+      },
+      {
+        src: "/image/karyaflow/03b-emp-presensi-radar-mobile.png",
+        label: "Geofence Radar",
+        caption: "Peta radar OpenStreetMap Leaflet dengan validasi jarak Haversine & mode demo GPS",
+        orientation: "mobile",
+      },
+      {
+        src: "/image/karyaflow/04-hr-payroll-desktop.png",
+        label: "HR Payroll",
+        caption: "Manajemen penggajian HR Admin: denda telat, potongan BPJS 5% & status cair",
+        orientation: "desktop",
+      },
+      {
+        src: "/image/karyaflow/05-payslip-a4-desktop.png",
+        label: "A4 Payslip",
+        caption: "Cetak slip gaji A4 resmi berformat audit dengan rincian penerimaan & potongan",
+        orientation: "desktop",
+      },
+      {
+        src: "/image/karyaflow/06-bos-overview-desktop.png",
+        label: "Executive View",
+        caption: "Dashboard read-only direktur untuk audit disiplin absensi HR, SLA cuti & KPI",
+        orientation: "desktop",
       },
     ],
   },
@@ -93,8 +105,53 @@ const PROJECTS = [
     ],
   },
   {
-    id: "andreraditya",
+    id: "reyclinic",
     num: "03",
+    title: "ReyClinic",
+    stack: "golang",
+    stackLabel: "Go 1.24 · React 19",
+    category: "Full-Stack Healthcare Management System",
+    url: "https://reyclinic.vercel.app",
+    githubUrl: "https://github.com/reyhanhmdani/Clinic_APP_BOOTCAMPS",
+    specHighlight: "10.29 MB RAM Idle Alpine Binary · Native WebSockets · 3-Tier Clean Architecture",
+    desc: "Sistem Informasi & Manajemen Klinik Medis end-to-end dengan antrean WebSocket real-time tanpa refresh, Electronic Medical Records (EMR), pemotongan stok apotek otomatis, dan integrasi kasir Midtrans QRIS.",
+    tags: ["#Golang", "#React19", "#WebSocket", "#PostgreSQL", "#Midtrans"],
+    screens: [
+      {
+        src: "/image/clinic_admin_1.png",
+        label: "Admin Queue",
+        caption: "Dashboard operasional & antrean pasien real-time",
+        orientation: "desktop",
+      },
+      {
+        src: "/image/clinic_admin_2.png",
+        label: "EMR Master",
+        caption: "Database rekam medis & profil pasien terstruktur",
+        orientation: "desktop",
+      },
+      {
+        src: "/image/clinic_admin_3.png",
+        label: "QRIS Cashier",
+        caption: "Rekapitulasi kasir, faktur tagihan & pelunasan QRIS",
+        orientation: "desktop",
+      },
+      {
+        src: "/image/clinic_patient_1.png",
+        label: "Patient Portal",
+        caption: "Antarmuka mobile pasien & pendaftaran poli dokter",
+        orientation: "mobile",
+      },
+      {
+        src: "/image/clinic_patient_2.png",
+        label: "E-Prescription",
+        caption: "Riwayat diagnosa, rincian obat & bayar tagihan QRIS",
+        orientation: "mobile",
+      },
+    ],
+  },
+  {
+    id: "andreraditya",
+    num: "04",
     title: "andreraditya.guru",
     stack: "laravel",
     stackLabel: "Laravel · Blade SSR",
@@ -120,7 +177,7 @@ const PROJECTS = [
   },
   {
     id: "selfa",
-    num: "04",
+    num: "05",
     title: "selfa.sch.id",
     stack: "react",
     stackLabel: "React · Vite SPA",
@@ -148,6 +205,7 @@ const PROJECTS = [
 
 const FILTER_TABS = [
   { id: "all", label: "All Works" },
+  { id: "nextjs", label: "Next.js" },
   { id: "golang", label: "Go" },
   { id: "laravel", label: "Laravel" },
   { id: "react", label: "React" },
@@ -231,7 +289,7 @@ export default function Projects() {
         <div
           role="tablist"
           aria-label="Filter proyek berdasarkan teknologi"
-          className="flex items-center gap-1 bg-[#121212] p-1 rounded-sm border border-white/15 font-mono text-xs text-neutral-300 w-fit self-start md:self-end"
+          className="flex flex-wrap items-center gap-1 bg-[#121212] p-1 rounded-sm border border-white/15 font-mono text-xs text-neutral-300 w-fit self-start md:self-end"
         >
           {FILTER_TABS.map((tab) => {
             const count =
@@ -247,7 +305,7 @@ export default function Projects() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => handleFilterChange(tab.id)}
-                className={`px-3.5 py-1.5 rounded-sm font-semibold transition-all duration-200 cursor-pointer uppercase tracking-wider text-[11px] flex items-center gap-1.5 ${
+                className={`px-3 sm:px-3.5 py-1.5 rounded-sm font-semibold transition-all duration-200 cursor-pointer uppercase tracking-wider text-[11px] flex items-center gap-1.5 ${
                   isSelected
                     ? "bg-[#C94320] text-white font-bold shadow-sm"
                     : "text-neutral-400 hover:text-white"
@@ -296,7 +354,9 @@ export default function Projects() {
             <div key={activeProject.id} className="panel-enter space-y-4 min-w-0">
               <div className="flex items-center justify-between font-mono text-[11px] text-neutral-400 uppercase tracking-wider gap-2">
                 <span className="text-[#E86642] font-bold truncate">{activeProject.stackLabel}</span>
-                <span className="tabular-nums shrink-0">Case {activeProject.num} / 0{PROJECTS.length}</span>
+                <span className="tabular-nums shrink-0">
+                  Case {activeProject.num} / {String(PROJECTS.length).padStart(2, "0")}
+                </span>
               </div>
 
               <div className="min-w-0">
@@ -330,21 +390,27 @@ export default function Projects() {
 
             {/* Direct Action Buttons */}
             <div className="pt-2 flex flex-wrap items-center gap-3">
-              <a
-                href={activeProject.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 min-w-[140px] px-5 py-3 rounded-sm bg-[#C94320] hover:bg-[#DF522D] text-white font-mono font-bold text-xs uppercase tracking-wider transition-all active:scale-[0.99] flex items-center justify-center gap-2 shadow-sm"
-              >
-                <span>Buka Live Demo</span>
-                <i className="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>
-              </a>
+              {activeProject.url && (
+                <a
+                  href={activeProject.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 min-w-[140px] px-5 py-3 rounded-sm bg-[#C94320] hover:bg-[#DF522D] text-white font-mono font-bold text-xs uppercase tracking-wider transition-all active:scale-[0.99] flex items-center justify-center gap-2 shadow-sm"
+                >
+                  <span>Buka Live Demo</span>
+                  <i className="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>
+                </a>
+              )}
               {activeProject.githubUrl && (
                 <a
                   href={activeProject.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-3 rounded-sm bg-neutral-900 hover:bg-neutral-800 border border-white/15 text-neutral-200 hover:text-white font-mono text-xs uppercase tracking-wider transition-colors flex items-center gap-2"
+                  className={`${
+                    activeProject.url
+                      ? "px-4 bg-neutral-900 hover:bg-neutral-800 border border-white/15 text-neutral-200 hover:text-white"
+                      : "flex-1 min-w-[140px] px-5 bg-[#C94320] hover:bg-[#DF522D] text-white font-bold"
+                  } py-3 rounded-sm font-mono text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2`}
                 >
                   <i className="fa-brands fa-github text-sm" aria-hidden="true"></i>
                   <span>Repo</span>
@@ -358,6 +424,11 @@ export default function Projects() {
         <div className="lg:col-span-7 min-w-0 space-y-14 lg:space-y-20">
           {filteredProjects.map((project) => {
             const isActive = activeProject?.id === project.id;
+            const externalUrl = project.url || project.githubUrl;
+            const externalLabel = project.url
+              ? project.url.replace(/^https?:\/\//, "")
+              : "github.com/reyhanhmdani";
+
             return (
               <article
                 id={`stage-${project.id}`}
@@ -382,21 +453,23 @@ export default function Projects() {
                       {project.title}
                     </h3>
                   </div>
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-mono text-[11px] text-neutral-300 hover:text-white uppercase tracking-wider flex items-center gap-1.5 transition-colors"
-                  >
-                    <span>{project.url.replace("https://", "")}</span>
-                    <i className="fa-solid fa-arrow-up-right-from-square text-[9px]" aria-hidden="true"></i>
-                  </a>
+                  {externalUrl && (
+                    <a
+                      href={externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono text-[11px] text-neutral-300 hover:text-white uppercase tracking-wider flex items-center gap-1.5 transition-colors"
+                    >
+                      <span>{externalLabel}</span>
+                      <i className="fa-solid fa-arrow-up-right-from-square text-[9px]" aria-hidden="true"></i>
+                    </a>
+                  )}
                 </div>
 
                 {/* Mobile/Tablet Narrative Block (< lg) */}
                 <div className="lg:hidden space-y-3">
                   <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-wider">
-                    <span className="text-emerald-400 font-bold">{project.stackLabel}</span>
+                    <span className="text-[#E86642] font-bold">{project.stackLabel}</span>
                     <span className="text-neutral-600">·</span>
                     <span className="text-neutral-400">{project.category}</span>
                   </div>
@@ -435,15 +508,17 @@ export default function Projects() {
                         <span>Repo</span>
                       </a>
                     )}
-                    <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-4 py-2 rounded-sm bg-[#C94320] hover:bg-[#DF522D] text-white font-mono font-bold text-[11px] uppercase tracking-wider flex items-center gap-1.5 transition-colors"
-                    >
-                      <span>Live</span>
-                      <i className="fa-solid fa-arrow-up-right-from-square text-[9px]" aria-hidden="true"></i>
-                    </a>
+                    {project.url && (
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-2 rounded-sm bg-[#C94320] hover:bg-[#DF522D] text-white font-mono font-bold text-[11px] uppercase tracking-wider flex items-center gap-1.5 transition-colors"
+                      >
+                        <span>Live</span>
+                        <i className="fa-solid fa-arrow-up-right-from-square text-[9px]" aria-hidden="true"></i>
+                      </a>
+                    )}
                   </div>
                 </div>
               </article>

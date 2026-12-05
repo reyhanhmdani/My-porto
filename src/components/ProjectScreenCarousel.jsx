@@ -105,17 +105,15 @@ export default function ProjectScreenCarousel({ title, screens }) {
                 className="w-full shrink-0 snap-center aspect-[16/10] bg-[#0B0B0B] relative flex items-center justify-center overflow-hidden"
               >
                 {screen.orientation === "mobile" ? (
-                  /* Centered clean mobile device bezel for portrait screenshots so nothing clips */
+                  /* Adaptive phone frame with object-contain so tall mobile screens never crop top/bottom */
                   <div className="w-full h-full py-3 sm:py-4 px-4 flex items-center justify-center bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.05)_0%,transparent_72%)]">
-                    <div className="h-full aspect-[9/17] rounded-xl border border-white/20 bg-black p-1 shadow-2xl overflow-hidden group-hover:scale-[1.015] transition-transform duration-500">
-                      <img
-                        src={screen.src}
-                        alt={`${title} - ${screen.label}`}
-                        loading={idx === 0 ? "eager" : "lazy"}
-                        decoding="async"
-                        className="w-full h-full object-cover object-top rounded-lg"
-                      />
-                    </div>
+                    <img
+                      src={screen.src}
+                      alt={`${title} - ${screen.label}`}
+                      loading={idx === 0 ? "eager" : "lazy"}
+                      decoding="async"
+                      className="h-full w-auto max-w-full object-contain rounded-xl border border-white/20 bg-black p-1 shadow-2xl group-hover:scale-[1.015] transition-transform duration-500"
+                    />
                   </div>
                 ) : (
                   <img

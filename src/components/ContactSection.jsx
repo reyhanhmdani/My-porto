@@ -69,7 +69,7 @@ export default function ContactSection() {
               </span>
             </div>
             <p className="text-neutral-400 text-[11px] leading-relaxed max-w-xs font-sans">
-              Fullstack Software Engineer specializing in resilient systems, Go concurrency, and reactive web applications.
+              Fullstack Software Engineer specializing in resilient systems, Next.js platforms, and Go concurrency.
             </p>
             <div className="flex items-center gap-3 pt-2">
               <a
@@ -108,8 +108,9 @@ export default function ContactSection() {
               EDITIONS
             </h4>
             <ul className="space-y-2 text-neutral-400 text-[11px]">
-              <li><a href="#projects" onClick={(e) => handleSectionLink(e, "#projects")} className="hover:text-white transition-colors">ReyClinic EMR</a></li>
+              <li><a href="#projects" onClick={(e) => handleSectionLink(e, "#projects")} className="hover:text-white transition-colors">KaryaFlow HRIS</a></li>
               <li><a href="#projects" onClick={(e) => handleSectionLink(e, "#projects")} className="hover:text-white transition-colors">Ayo Buat Baik</a></li>
+              <li><a href="#projects" onClick={(e) => handleSectionLink(e, "#projects")} className="hover:text-white transition-colors">ReyClinic EMR</a></li>
               <li><a href="#projects" onClick={(e) => handleSectionLink(e, "#projects")} className="hover:text-white transition-colors">Sayf El Falah</a></li>
               <li><a href="#projects" onClick={(e) => handleSectionLink(e, "#projects")} className="hover:text-white transition-colors">Andre Raditya</a></li>
             </ul>
@@ -174,7 +175,7 @@ export default function ContactSection() {
         <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-[11px] text-neutral-500 font-mono gap-4">
           <p>&copy; {new Date().getFullYear()} RAIHAN HAMDANI. ALL RIGHTS RESERVED.</p>
           <div className="flex items-center gap-4 text-neutral-400">
-            <span>GO • LARAVEL • REACT 19</span>
+            <span>NEXT.JS 16 • GO • LARAVEL</span>
             <span>—</span>
             <span>PRODUCTION RESILIENT</span>
           </div>
