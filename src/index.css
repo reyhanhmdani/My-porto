@@ -11,44 +11,39 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Montserrat Variable", "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Bebas Neue", "Syne", sans-serif;
-  --font-heading: "Syne", "Montserrat Variable", sans-serif;
-  --font-syne: "Syne", "Montserrat Variable", sans-serif;
+  --font-sans: "Montserrat Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-poster: "Bebas Neue", Impact, sans-serif;
+  --font-display: "Bebas Neue", sans-serif;
+  --font-script: "Sacramento", cursive;
+  --font-arabic: "Amiri", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-obsidian: #0a0a0a;
-  --color-darkgray: #121212;
-
-  --color-laravel-primary: #FF2D20;
-  --color-laravel-glow: rgba(255, 45, 32, 0.25);
-  --color-laravel-bg: #180B0B;
-
-  --color-golang-primary: #00ADD8;
-  --color-golang-glow: rgba(0, 173, 216, 0.25);
-  --color-golang-bg: #05141D;
-
-  --color-javascript-primary: #F7DF1E;
-  --color-javascript-glow: rgba(247, 223, 30, 0.25);
-  --color-javascript-bg: #141405;
+  --color-void: #070708;
+  --color-surface: #0D0D10;
+  --color-elevated: #141418;
+  --color-crimson: #C8161C;
+  --color-crimson-deep: #7A0B0F;
+  --color-crimson-text: #F24A4F;
+  --color-paper: #F4F3F0;
+  --color-stone: #A4A19B;
 }
 
 :root {
-  --background: #0a0a0a;
-  --ivory: #EAE7E1;
-  --sec: #D94E28;
-  --accent: #D94E28;
-  --accent-fill: #C94320;
-  --accent-on-ivory: #B53B19;
-  --accent-on-noir: #E86642;
-  --white: #ededed;
-  --white-icon: #f3f3f398;
-  --white-icon-tr: #f3f3f310;
-  --container: #121212c0;
-
-  --bg-base: #0a0a0a;
-  --text-base: #ededed;
-  --border-color: rgba(255, 255, 255, 0.08);
+  color-scheme: dark;
+  --bg-void: #070708;
+  --bg-surface: #0D0D10;
+  --bg-elevated: #141418;
+  --crimson: #C8161C;
+  --crimson-hover: #DC2026;
+  --crimson-deep: #7A0B0F;
+  --crimson-text: #F24A4F;
+  --ink-primary: #F4F3F0;
+  --ink-secondary: #A4A19B;
+  --ink-muted: #76736D;
+  --hairline: rgba(244, 243, 240, 0.12);
+  --swiper-theme-color: #c8161c;
+  --swiper-pagination-bullet-inactive-color: #f4f3f0;
+  --swiper-pagination-bullet-inactive-opacity: 0.25;
 }
 
 @layer base {
@@ -59,27 +54,100 @@
   }
 
   *::selection {
-    background-color: var(--accent-fill);
+    background-color: var(--crimson);
     color: #ffffff;
+  }
+
+  html {
+    color-scheme: dark;
+    scrollbar-gutter: stable;
+    scrollbar-color: #2A2A2F var(--bg-void);
+    scrollbar-width: thin;
   }
 
   html,
   body {
-    background-color: var(--background);
-    color: var(--white);
+    background-color: var(--bg-void);
+    color: var(--ink-primary);
     font-family: var(--font-sans);
-    /* clip prevents creating a scroll container that would break position: sticky */
+    line-height: 1.5;
+    caret-color: var(--crimson-text);
     overflow-x: clip;
   }
 
+  a {
+    text-underline-offset: 0.24em;
+  }
+
   :focus-visible {
-    outline: 2px solid var(--sec);
+    outline: 2px solid var(--crimson-text);
     outline-offset: 2px;
   }
 }
 
+/* Native <dialog> modal scroll isolation & discrete entry/exit transitions */
+dialog.case-modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  border: 1px solid rgba(244, 243, 240, 0.14);
+  background-color: #0b0b0d;
+  color: var(--ink-primary);
+  padding: 0;
+}
+
+dialog.case-modal::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(4, 4, 5, 0.86);
+  backdrop-filter: blur(6px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.case-modal {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+    transition:
+      opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+      display 0.24s,
+      overlay 0.24s;
+    transition-behavior: allow-discrete;
+  }
+
+  dialog.case-modal[open] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  @starting-style {
+    dialog.case-modal[open] {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0) scale(0.985);
+    }
+  }
+
+  dialog.case-modal::backdrop {
+    opacity: 0;
+    transition:
+      opacity 0.22s ease-out,
+      display 0.22s,
+      overlay 0.22s;
+    transition-behavior: allow-discrete;
+  }
+
+  dialog.case-modal[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    dialog.case-modal[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
 /* Continuous Logo Wall Marquee Ticker */
-@keyframes scroll {
+@keyframes marqueeScroll {
   0% {
     transform: translate3d(0, 0, 0);
   }
@@ -88,90 +156,100 @@
   }
 }
 
-.animate-scroll {
+.marquee-track {
   display: flex;
   width: max-content;
-  will-change: transform;
-  animation: scroll 28s linear infinite;
 }
 
-.animate-scroll:hover {
-  animation-play-state: paused;
-}
-
-/* Panel & Portrait Motion Utilities */
-@keyframes panelEnter {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 8px, 0);
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track[data-paused="false"] {
+    will-change: transform;
+    animation: marqueeScroll 32s linear infinite;
   }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
+
+  .marquee-track[data-paused="false"]:hover {
+    animation-play-state: paused;
   }
 }
 
-.panel-enter {
-  animation: panelEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+/* Custom Swiper Editorial Pagination & Centered Spotlight Flank Styling */
+.projects-swiper .swiper-pagination {
+  position: relative;
+  bottom: auto;
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
 }
 
-/* Blueprint Coordinate Grid grounded in engineering world */
-.bg-blueprint-ivory {
-  background-size: 48px 48px;
-  background-image:
-    linear-gradient(to right, rgba(10, 10, 10, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(10, 10, 10, 0.045) 1px, transparent 1px);
+.projects-swiper .swiper-pagination-bullet {
+  width: 24px;
+  height: 3px;
+  border-radius: 1px;
+  background: rgba(244, 243, 240, 0.22);
+  opacity: 1;
+  margin: 0 !important;
+  transition: width 0.25s ease, background-color 0.25s ease;
 }
 
-/* Modern CSS Scroll-Driven Portrait Parallax (progressive enhancement with strict reduced-motion gate) */
-@keyframes portrait-parallax {
-  from {
-    transform: translate3d(0, -4%, 0) scale(1.08);
-  }
-  to {
-    transform: translate3d(0, 4%, 0) scale(1.08);
-  }
+.projects-swiper .swiper-pagination-bullet-active {
+  width: 44px;
+  background: #c8161c;
 }
 
-@supports ((animation-timeline: view()) and (animation-range: entry)) {
-  @media (prefers-reduced-motion: no-preference) {
-    .portrait-parallax-img {
-      animation: portrait-parallax linear both;
-      animation-timeline: view();
-      animation-range: entry 0% exit 100%;
-    }
-  }
+.projects-spotlight-swiper .swiper-slide {
+  transform: scale(0.88);
+  opacity: 0.42;
+  filter: blur(1.8px) saturate(0.75);
+  transition:
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.55s ease,
+    filter 0.55s ease;
+}
+
+.projects-spotlight-swiper .swiper-slide.swiper-slide-active {
+  transform: scale(1);
+  opacity: 1;
+  filter: none;
+  z-index: 2;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-scroll,
-  .panel-enter,
-  .portrait-parallax-img {
-    animation: none !important;
-    transform: none !important;
+  .projects-spotlight-swiper .swiper-slide {
+    transition: opacity 0.2s ease;
+    transform: none;
   }
 }
 
-/* Custom Scrollbar styles */
-::-webkit-scrollbar {
-  width: 10px;
+/* Typography helpers */
+.font-poster {
+  font-family: var(--font-poster);
+  letter-spacing: 0.015em;
 }
 
-::-webkit-scrollbar-track {
-  background: var(--background);
+.font-script {
+  font-family: var(--font-script);
 }
 
-::-webkit-scrollbar-thumb {
-  background: #242424;
-  border-radius: 99px;
-  border: 2px solid var(--background);
+.font-arabic {
+  font-family: var(--font-arabic);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--sec);
+.text-balance-heading {
+  text-wrap: balance;
 }
 
-/* Smooth Hide Scrollbar Utility */
+.text-pretty-body {
+  text-wrap: pretty;
+}
+
+.bg-crimson-statement {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(239, 61, 66, 0.32), transparent 52%),
+    linear-gradient(155deg, #b8141a 0%, #860c11 55%, #5b070a 100%);
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -181,21 +259,19 @@
   scrollbar-width: none;
 }
 
-/* Typography Classes */
-.font-display {
-  font-family: var(--font-display);
+::-webkit-scrollbar {
+  width: 8px;
 }
 
-.font-heading,
-.font-syne {
-  font-family: var(--font-syne);
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
 }
 
-/* Subtle Grid Background */
-.bg-grid-pattern {
-  background-size: 40px 40px;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+::-webkit-scrollbar-thumb {
+  background: #27272c;
+  border-radius: 99px;
 }
 
+::-webkit-scrollbar-thumb:hover {
+  background: var(--crimson);
+}

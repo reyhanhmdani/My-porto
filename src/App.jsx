@@ -1,79 +1,28 @@
-import { useEffect } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { MotionConfig } from "motion/react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import StoryManifesto from "./components/StoryManifesto";
-import CapabilitiesStrip from "./components/CapabilitiesStrip";
-import TechnicalStandards from "./components/TechnicalStandards";
 import LogoWall from "./components/LogoWall";
 import Projects from "./components/Projects";
-import ExperienceTimeline from "./components/ExperienceTimeline";
+import ExperienceBento from "./components/ExperienceBento";
 import ContactSection from "./components/ContactSection";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 
-gsap.registerPlugin(ScrollTrigger);
-
 export default function App() {
-  useEffect(() => {
-    const handleRefresh = () => {
-      ScrollTrigger.refresh();
-    };
-
-    window.addEventListener("load", handleRefresh);
-    window.addEventListener("resize", handleRefresh);
-
-    const timer1 = setTimeout(handleRefresh, 300);
-    const timer2 = setTimeout(handleRefresh, 800);
-    const timer3 = setTimeout(handleRefresh, 1500);
-
-    return () => {
-      window.removeEventListener("load", handleRefresh);
-      window.removeEventListener("resize", handleRefresh);
-      clearTimeout(timer1);
-      clearTimeout(timer2);
-      clearTimeout(timer3);
-    };
-  }, []);
   return (
-    <div className="bg-[#0A0A0A] text-[#ededed] min-h-screen relative overflow-x-clip">
-      
-      {/* 1. FLOATING MINIMALIST NAVBAR (Fades in when scrolling past Hero) */}
-      <Navbar />
+    <MotionConfig reducedMotion="user">
+      <div className="bg-[#070708] text-[#F4F3F0] min-h-dvh relative overflow-x-clip">
+        <Navbar />
 
-      {/* 2. MONUMENTAL HERO SECTION */}
-      <Hero />
-
-      {/* 3. PROFILE & PHILOSOPHY SECTION (Ivory) */}
-      <StoryManifesto />
-
-      {/* 4. TECHNICAL ASSURANCE STRIP (Ivory Footer for Profile) */}
-      <TechnicalStandards />
-
-      {/* 5. NOIR 4-COLUMN CAPABILITIES STRIP (Go, React, Laravel, Postgres & DevOps) */}
-      <CapabilitiesStrip />
-
-      {/* 6. DEEP NOIR TECHNICAL PORTFOLIO STAGE */}
-      <main className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 flex flex-col gap-24 sm:gap-32 pt-16 pb-12">
-        
-        {/* Continuous Tech Stack Marquee Ticker */}
-        <div className="border-y border-white/[0.06] py-6 -mx-6 sm:-mx-10 lg:-mx-16 px-6 sm:px-10 lg:px-16 bg-[#0c0c0c]/80 backdrop-blur-sm">
+        <main>
+          <Hero />
           <LogoWall />
-        </div>
+          <Projects />
+          <ExperienceBento />
+        </main>
 
-        {/* 7. STICKY EDITORIAL CASE SHOWCASE */}
-        <Projects />
-
-        {/* 8. CAREER CHRONOLOGY LEDGER */}
-        <ExperienceTimeline />
-
-      </main>
-
-      {/* 9. EDITORIAL 5-COLUMN DIRECTORY FOOTER */}
-      <ContactSection />
-
-      {/* Vercel Speed Insights */}
-      <SpeedInsights />
-    </div>
+        <ContactSection />
+        <SpeedInsights />
+      </div>
+    </MotionConfig>
   );
 }
