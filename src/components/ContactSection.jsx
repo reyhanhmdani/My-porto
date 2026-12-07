@@ -1,186 +1,148 @@
-import { EMAIL_ADDRESS, EMAIL_URL, GITHUB_URL, LINKEDIN_URL } from "../constants/links";
+import { motion } from "motion/react";
+import {
+  CV_URL,
+  EMAIL_ADDRESS,
+  EMAIL_URL,
+  GITHUB_URL,
+  LINKEDIN_URL,
+} from "../constants/links";
 import { useCopyToClipboard } from "../hooks/useCopyToClipboard";
 import { scrollToSection } from "../utils/scrollToSection";
 
-const COPY_LABEL = { idle: "COPY EMAIL", copied: "COPIED", error: "COPY FAILED" };
+const COPY_LABEL = { idle: "Copy Email", copied: "Copied", error: "Copy Failed" };
 const COPY_ICON = {
-  idle: "fa-copy text-slate-400",
-  copied: "fa-check text-emerald-400",
-  error: "fa-xmark text-red-400",
+  idle: "fa-copy",
+  copied: "fa-check",
+  error: "fa-xmark",
 };
 
 export default function ContactSection() {
   const { status: copyStatus, copy } = useCopyToClipboard();
-  const handleCopyEmail = () => copy(EMAIL_ADDRESS);
-  const handleSectionLink = (e, href) => {
+
+  const handlePreviewJump = (e) => {
     e.preventDefault();
-    scrollToSection(href, { offset: 84 });
+    scrollToSection("#projects", { offset: 68 });
   };
 
   return (
-    <footer id="contact" className="w-full bg-[#0A0A0A] text-white pt-16 pb-20 md:pb-12 border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 space-y-16">
-        
-        {/* TOP CONTACT INVITATION BANNER */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-white/10 pb-12">
-          <div className="lg:col-span-8 space-y-3">
-            <span className="font-mono text-xs font-bold text-[#E86642] uppercase tracking-[0.2em]">
-              Initiate Contact
-            </span>
-            <h2 className="font-syne font-black text-[clamp(1.5rem,5.2vw,3rem)] lg:text-[clamp(2.2rem,3.5vw,3.3rem)] tracking-[-0.03em] uppercase text-white leading-[0.95]">
-              LET'S BUILD SOMETHING EXTRAORDINARY.
+    <footer id="contact" className="scroll-mt-16 w-full bg-[#070708] text-[#F4F3F0] overflow-x-clip">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-14 pb-10 space-y-10">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-end"
+        >
+          {/* LEFT: Monumental Stacked Closing Callout */}
+          <div className="lg:col-span-5 space-y-3">
+            <h2 className="font-poster text-5xl sm:text-6xl leading-[0.88] tracking-[0.015em] uppercase text-[#F4F3F0] flex items-end gap-4">
+              <span>
+                Let&apos;s Work
+                <br />
+                Together
+              </span>
+              <span
+                aria-hidden="true"
+                className="font-sans text-2xl font-light text-[#F24A4F] pb-1.5"
+              >
+                +
+              </span>
             </h2>
-            <p className="font-mono text-xs sm:text-sm text-neutral-400 max-w-2xl leading-relaxed">
-              Open to full-time Software Engineer positions, backend architecture consulting, and high-concurrency systems design.
+            <p className="text-xs sm:text-sm text-[#A4A19B] max-w-[38ch] text-pretty-body">
+              Available for Full-Stack Software Engineer roles, Next.js / Go architecture builds, and production consultations.
             </p>
           </div>
 
-          <div className="lg:col-span-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <a
-              href={EMAIL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-3.5 bg-[#C94320] hover:bg-[#DF522D] text-white font-bold font-mono text-xs uppercase tracking-wider rounded-sm transition-all text-center flex items-center justify-center gap-2 shadow-sm"
-            >
-              <span>SEND EMAIL</span>
-              <span className="text-[10px]">▶</span>
-            </a>
-            <button
-              onClick={handleCopyEmail}
-              className="px-5 py-3.5 bg-neutral-900 border border-white/15 hover:border-white text-white font-mono text-xs uppercase tracking-wider rounded-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <i className={`fa-solid ${COPY_ICON[copyStatus]} text-xs`}></i>
-              <span aria-live="polite">{COPY_LABEL[copyStatus]}</span>
-            </button>
-          </div>
-        </div>
+          {/* CENTER: Direct Communication Controls & Socials */}
+          <div className="lg:col-span-4 space-y-4">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <motion.a
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.98 }}
+                href={EMAIL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#C8161C] hover:bg-[#DC2026] text-white text-xs font-bold uppercase tracking-[0.12em] rounded-[3px] transition-colors"
+              >
+                <i className="fa-regular fa-envelope text-xs" aria-hidden="true" />
+                <span>{EMAIL_ADDRESS}</span>
+              </motion.a>
 
-        {/* 5-COLUMN FOOTER DIRECTORY (Exact Mafia Reference Footer Grid) */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 sm:gap-12 text-xs font-mono">
-          
-          {/* Brand Identity & Social Icons (Left 4 Columns) */}
-          <div className="md:col-span-4 space-y-4">
-            <div>
-              <span className="font-sans font-black text-2xl tracking-tight text-white block leading-none">
-                REY
-              </span>
-              <span className="text-[9px] tracking-[0.25em] text-neutral-400 uppercase block mt-0.5">
-                THE ENGINEER
-              </span>
+              <motion.button
+                whileTap={{ scale: 0.98 }}
+                type="button"
+                onClick={() => copy(EMAIL_ADDRESS)}
+                className="inline-flex items-center gap-2 px-3.5 py-2.5 bg-[#0D0D10] hover:bg-[#141418] border border-white/[0.15] hover:border-white/35 text-[#F4F3F0] text-xs font-semibold uppercase tracking-wider rounded-[3px] transition-colors cursor-pointer"
+              >
+                <i
+                  className={`fa-solid ${COPY_ICON[copyStatus]} text-[11px] ${
+                    copyStatus === "copied" ? "text-emerald-400" : "text-[#F24A4F]"
+                  }`}
+                  aria-hidden="true"
+                />
+                <span aria-live="polite">{COPY_LABEL[copyStatus]}</span>
+              </motion.button>
             </div>
-            <p className="text-neutral-400 text-[11px] leading-relaxed max-w-xs font-sans">
-              Fullstack Software Engineer specializing in resilient systems, Next.js platforms, and Go concurrency.
-            </p>
-            <div className="flex items-center gap-3 pt-2">
+
+            <div className="flex flex-wrap items-center gap-3 text-xs font-medium uppercase tracking-[0.12em]">
               <a
                 href={GITHUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="GitHub Profile"
-                className="w-8 h-8 rounded border border-white/15 hover:border-white text-neutral-300 hover:text-white flex items-center justify-center transition-colors"
+                className="inline-flex items-center gap-2 px-3 py-1.5 border border-white/[0.12] rounded-[2px] text-[#A4A19B] hover:text-[#F4F3F0] hover:border-white/35 transition-colors"
               >
-                <i className="fa-brands fa-github text-sm"></i>
+                <i className="fa-brands fa-github text-sm" aria-hidden="true" />
+                <span>GitHub</span>
               </a>
               <a
                 href={LINKEDIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="LinkedIn Profile"
-                className="w-8 h-8 rounded border border-white/15 hover:border-white text-[#0A66C2] flex items-center justify-center transition-colors"
+                className="inline-flex items-center gap-2 px-3 py-1.5 border border-white/[0.12] rounded-[2px] text-[#A4A19B] hover:text-[#F4F3F0] hover:border-white/35 transition-colors"
               >
-                <i className="fa-brands fa-linkedin text-sm"></i>
+                <i className="fa-brands fa-linkedin text-sm text-[#0A66C2]" aria-hidden="true" />
+                <span>LinkedIn</span>
               </a>
               <a
-                href={EMAIL_URL}
+                href={CV_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Send Email"
-                className="w-8 h-8 rounded border border-white/15 hover:border-[#E86642] text-[#E86642] flex items-center justify-center transition-colors"
+                className="inline-flex items-center gap-2 px-3 py-1.5 border border-white/[0.12] rounded-[2px] text-[#A4A19B] hover:text-[#F4F3F0] hover:border-white/35 transition-colors"
               >
-                <i className="fa-regular fa-envelope text-xs"></i>
+                <i className="fa-solid fa-file-lines text-xs text-[#F24A4F]" aria-hidden="true" />
+                <span>Download CV</span>
               </a>
             </div>
           </div>
 
-          {/* Column 2: Systems */}
-          <div className="md:col-span-2 space-y-3">
-            <h4 className="font-bold text-white uppercase tracking-wider text-[11px]">
-              EDITIONS
-            </h4>
-            <ul className="space-y-2 text-neutral-400 text-[11px]">
-              <li><a href="#projects" onClick={(e) => handleSectionLink(e, "#projects")} className="hover:text-white transition-colors">KaryaFlow HRIS</a></li>
-              <li><a href="#projects" onClick={(e) => handleSectionLink(e, "#projects")} className="hover:text-white transition-colors">Ayo Buat Baik</a></li>
-              <li><a href="#projects" onClick={(e) => handleSectionLink(e, "#projects")} className="hover:text-white transition-colors">ReyClinic EMR</a></li>
-              <li><a href="#projects" onClick={(e) => handleSectionLink(e, "#projects")} className="hover:text-white transition-colors">Sayf El Falah</a></li>
-              <li><a href="#projects" onClick={(e) => handleSectionLink(e, "#projects")} className="hover:text-white transition-colors">Andre Raditya</a></li>
-            </ul>
-          </div>
-
-          {/* Column 3: Stack */}
-          <div className="md:col-span-2 space-y-3">
-            <h4 className="font-bold text-white uppercase tracking-wider text-[11px]">
-              DISCIPLINES
-            </h4>
-            <ul className="space-y-2 text-neutral-400 text-[11px]">
-              <li><a href="#stack" onClick={(e) => handleSectionLink(e, "#stack")} className="hover:text-white transition-colors">Go &amp; Gin Engine</a></li>
-              <li><a href="#stack" onClick={(e) => handleSectionLink(e, "#stack")} className="hover:text-white transition-colors">React 19 SPAs</a></li>
-              <li><a href="#stack" onClick={(e) => handleSectionLink(e, "#stack")} className="hover:text-white transition-colors">Laravel 11 APIs</a></li>
-              <li><a href="#stack" onClick={(e) => handleSectionLink(e, "#stack")} className="hover:text-white transition-colors">Postgres &amp; Docker</a></li>
-            </ul>
-          </div>
-
-          {/* Column 4: Career */}
-          <div className="md:col-span-2 space-y-3">
-            <h4 className="font-bold text-white uppercase tracking-wider text-[11px]">
-              CAREER
-            </h4>
-            <ul className="space-y-2 text-neutral-400 text-[11px]">
-              <li><a href="#experience" onClick={(e) => handleSectionLink(e, "#experience")} className="hover:text-white transition-colors">PT. DumbWays (B67)</a></li>
-              <li><a href="#experience" onClick={(e) => handleSectionLink(e, "#experience")} className="hover:text-white transition-colors">Sayf El Falah</a></li>
-              <li><a href="#experience" onClick={(e) => handleSectionLink(e, "#experience")} className="hover:text-white transition-colors">B_ERL Cosmetics</a></li>
-              <li><a href="#experience" onClick={(e) => handleSectionLink(e, "#experience")} className="hover:text-white transition-colors">Pondok IT</a></li>
-            </ul>
-          </div>
-
-          {/* Column 5: Direct Newsletter / Reach Out Bar */}
-          <div className="md:col-span-2 space-y-3">
-            <h4 className="font-bold text-white uppercase tracking-wider text-[11px]">
-              INQUIRIES
-            </h4>
-            <p className="text-[11px] text-neutral-400 leading-snug">
-              Direct communication for hiring or contract.
-            </p>
-            <div className="flex items-center">
-              <input
-                type="text"
-                readOnly
-                value={EMAIL_ADDRESS}
-                aria-label="Email address"
-                className="w-full bg-neutral-900 border border-white/15 px-2.5 py-1.5 text-[10px] text-slate-300 rounded-l-sm font-mono truncate"
+          {/* RIGHT: Editorial Flagship Card Frame Preview (Desktop) */}
+          <div className="hidden lg:flex lg:col-span-3 justify-end">
+            <motion.a
+              whileHover={{ rotate: 0, scale: 1.02 }}
+              href="#projects"
+              onClick={handlePreviewJump}
+              aria-label="Jump back to Selected Projects showcase"
+              className="group block w-64 aspect-[16/10] rounded-[3px] border border-white/15 bg-[#0D0D10] overflow-hidden shadow-[0_24px_48px_rgba(0,0,0,0.85)] rotate-[-2.5deg] transition-colors"
+            >
+              <img
+                src="/image/karyaflow/06-bos-overview-desktop.png"
+                alt="KaryaFlow HRIS Executive Oversight Preview"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover object-top opacity-85 group-hover:opacity-100 transition-opacity"
               />
-              <button
-                onClick={handleCopyEmail}
-                className="bg-white text-black px-2.5 py-1.5 rounded-r-sm hover:bg-neutral-300 transition-colors font-bold text-xs"
-                title="Copy Email"
-                aria-label="Copy email address"
-              >
-                <i className={`fa-solid ${copyStatus === "idle" ? "fa-copy" : copyStatus === "copied" ? "fa-check" : "fa-xmark"} text-[10px]`}></i>
-              </button>
-            </div>
+            </motion.a>
           </div>
+        </motion.div>
 
+        {/* Minimal Single-Line Colophon */}
+        <div className="pt-6 border-t border-white/[0.1] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] font-mono text-[#76736D]">
+          <span>&copy; {new Date().getFullYear()} RAIHAN HAMDANI</span>
+          <span className="uppercase tracking-wider text-[#A4A19B]">
+            Next.js · Go · Laravel · PostgreSQL
+          </span>
         </div>
-
-        {/* BOTTOM METADATA & COPYRIGHT */}
-        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-[11px] text-neutral-500 font-mono gap-4">
-          <p>&copy; {new Date().getFullYear()} RAIHAN HAMDANI. ALL RIGHTS RESERVED.</p>
-          <div className="flex items-center gap-4 text-neutral-400">
-            <span>NEXT.JS 16 • GO • LARAVEL</span>
-            <span>—</span>
-            <span>PRODUCTION RESILIENT</span>
-          </div>
-        </div>
-
       </div>
     </footer>
   );

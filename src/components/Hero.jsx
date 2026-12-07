@@ -1,296 +1,191 @@
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-import { CV_URL, EMAIL_URL, GITHUB_URL, LINKEDIN_URL } from "../constants/links";
+import { lazy, Suspense } from "react";
+import { motion } from "motion/react";
+import { HERO_METRICS } from "../data/profile";
+import { CV_URL } from "../constants/links";
 import { scrollToSection } from "../utils/scrollToSection";
 
-gsap.registerPlugin(ScrollTrigger);
+const HeroScene3D = lazy(() => import("./HeroScene3D"));
+
+const EASE_OUT_EXPO = [0.16, 1, 0.3, 1];
 
 export default function Hero() {
-  const heroRef = useRef(null);
-  const spotlightRef = useRef(null);
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-
-        tl.from(".hero-name-line", {
-          yPercent: 105,
-          opacity: 0,
-          stagger: 0.1,
-          duration: 0.7,
-          clearProps: "transform,opacity",
-        })
-          .from(
-            ".hero-editorial-rule",
-            {
-              scaleX: 0,
-              transformOrigin: "left center",
-              duration: 0.55,
-              clearProps: "transform",
-            },
-            "-=0.45"
-          )
-          .from(
-            [".hero-quote", ".hero-cta", ".hero-meta"],
-            {
-              y: 12,
-              opacity: 0,
-              stagger: 0.05,
-              duration: 0.45,
-              clearProps: "transform,opacity",
-            },
-            "-=0.35"
-          );
-
-        // Live scroll-scrubbed horizontal opposing kinetic drift across the Hero axis
-        gsap.to(".hero-drift-left", {
-          x: -52,
-          ease: "none",
-          scrollTrigger: {
-            trigger: heroRef.current,
-            start: "top top",
-            end: "bottom top",
-            scrub: 0.6,
-          },
-        });
-
-        gsap.to(".hero-drift-right", {
-          x: 52,
-          ease: "none",
-          scrollTrigger: {
-            trigger: heroRef.current,
-            start: "top top",
-            end: "bottom top",
-            scrub: 0.6,
-          },
-        });
-      });
-    },
-    { scope: heroRef }
-  );
-
-  // Subtle GPU-composited cursor blueprint light on pointer devices
-  useEffect(() => {
-    const heroEl = heroRef.current;
-    const spotlightEl = spotlightRef.current;
-    if (!heroEl || !spotlightEl) return undefined;
-
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const finePointer = window.matchMedia("(pointer: fine)").matches;
-    if (prefersReduced || !finePointer) return undefined;
-
-    let rafId = null;
-    let targetX = 0;
-    let targetY = 0;
-
-    const updatePosition = () => {
-      spotlightEl.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) translate(-50%, -50%)`;
-      rafId = null;
-    };
-
-    const handleMove = (e) => {
-      const rect = heroEl.getBoundingClientRect();
-      targetX = e.clientX - rect.left;
-      targetY = e.clientY - rect.top;
-      spotlightEl.style.opacity = "1";
-      if (rafId === null) {
-        rafId = requestAnimationFrame(updatePosition);
-      }
-    };
-
-    const handleLeave = () => {
-      spotlightEl.style.opacity = "0";
-    };
-
-    heroEl.addEventListener("pointermove", handleMove, { passive: true });
-    heroEl.addEventListener("pointerleave", handleLeave, { passive: true });
-
-    return () => {
-      heroEl.removeEventListener("pointermove", handleMove);
-      heroEl.removeEventListener("pointerleave", handleLeave);
-      if (rafId !== null) cancelAnimationFrame(rafId);
-    };
-  }, []);
-
-  const handleAnchorClick = (e, href) => {
+  const handleWorksClick = (e) => {
     e.preventDefault();
-    scrollToSection(href, { offset: href === "#home" ? 0 : 84 });
+    scrollToSection("#projects", { offset: 68 });
   };
 
   return (
     <section
-      ref={heroRef}
       id="home"
-      className="relative w-full bg-[#EAE7E1] bg-blueprint-ivory text-[#0A0A0A] overflow-x-clip border-b border-black/10"
+      className="relative w-full bg-[#070708] border-b border-white/[0.1] overflow-x-clip"
     >
-      {/* Subtle Interactive Blueprint Spotlight */}
-      <div
-        ref={spotlightRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 w-[540px] h-[540px] rounded-full opacity-0 transition-opacity duration-500 will-change-transform z-0"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(217,78,40,0.085) 0%, rgba(217,78,40,0.025) 45%, transparent 72%)",
-        }}
-      />
+      {/* Code-split Three.js 3D Architectural Field so FCP never blocks */}
+      <Suspense fallback={null}>
+        <HeroScene3D />
+      </Suspense>
 
-      {/* 1. TOP EDITORIAL BAR */}
-      <header className="relative z-10 hero-header w-full border-b border-black/10 bg-[#EAE7E1]/85 backdrop-blur-sm px-4 sm:px-8 lg:px-16 py-3.5 sm:py-4 flex items-center justify-between gap-3 select-none">
-        {/* Left Nav Anchors */}
-        <nav
-          aria-label="Primary top navigation"
-          className="hidden lg:flex items-center gap-6 xl:gap-8 font-mono text-[11px] font-bold tracking-widest uppercase text-neutral-800"
-        >
-          <a href="#home" onClick={(e) => handleAnchorClick(e, "#home")} className="hover:text-black transition-colors">
-            HOME
-          </a>
-          <a href="#profile" onClick={(e) => handleAnchorClick(e, "#profile")} className="hover:text-black transition-colors">
-            PROFILE
-          </a>
-          <a href="#stack" onClick={(e) => handleAnchorClick(e, "#stack")} className="hover:text-black transition-colors">
-            STACK
-          </a>
-          <a href="#projects" onClick={(e) => handleAnchorClick(e, "#projects")} className="hover:text-black transition-colors">
-            WORKS
-          </a>
-          <a href="#experience" onClick={(e) => handleAnchorClick(e, "#experience")} className="hover:text-black transition-colors">
-            CAREER
-          </a>
-        </nav>
-
-        {/* Mobile/Tablet Left Badge */}
-        <div className="lg:hidden flex items-center gap-1.5 font-mono text-[10px] text-neutral-700 font-bold uppercase tracking-widest">
-          <span className="w-5 h-5 rounded-full bg-black text-white font-sans text-[10px] font-black flex items-center justify-center">
-            RH
-          </span>
-          <span className="hidden sm:inline">ENGINEER</span>
-        </div>
-
-        {/* Center Brand Identity */}
-        <div className="text-center">
-          <a href="#home" onClick={(e) => handleAnchorClick(e, "#home")} className="inline-block group">
-            <span className="font-syne font-black text-xl sm:text-3xl tracking-tight text-[#0A0A0A] block leading-none">
-              REY
-            </span>
-            <span className="font-mono text-[8px] sm:text-[9px] tracking-[0.25em] sm:tracking-[0.3em] text-[#B53B19] font-bold uppercase block mt-0.5 group-hover:text-black transition-colors">
-              THE ENGINEER
-            </span>
-          </a>
-        </div>
-
-        {/* Right Utility Handles */}
-        <div className="flex items-center gap-3 sm:gap-6 font-mono text-[11px] font-bold text-neutral-800 uppercase tracking-wider shrink-0">
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 hover:text-black transition-colors p-1"
-            title="GitHub"
-          >
-            <i className="fa-brands fa-github text-sm" aria-hidden="true"></i>
-            <span className="hidden sm:inline">GITHUB</span>
-          </a>
-          <a
-            href={LINKEDIN_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 hover:text-black transition-colors p-1"
-            title="LinkedIn"
-          >
-            <i className="fa-brands fa-linkedin text-sm text-[#0A66C2]" aria-hidden="true"></i>
-            <span className="hidden sm:inline">LINKEDIN</span>
-          </a>
-          <a
-            href={CV_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 bg-[#0A0A0A] text-white rounded-sm font-mono text-[10px] sm:text-[11px] font-bold tracking-widest uppercase transition-all duration-200 hover:bg-neutral-800 active:scale-95 shadow-sm whitespace-nowrap"
-            title="Download Curriculum Vitae (CV)"
-          >
-            <span className="hidden sm:inline">DOWNLOAD </span>
-            <span>CV</span>
-            <i className="fa-solid fa-arrow-down text-[9px] transition-transform duration-200 group-hover:translate-y-0.5 text-neutral-300 group-hover:text-white" aria-hidden="true"></i>
-          </a>
-        </div>
-      </header>
-
-      {/* 2. ASYMMETRIC ARCHITECTURAL HERO STAGE */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 pt-8 sm:pt-12 pb-10 sm:pb-14 flex flex-col justify-between min-h-[84dvh] sm:min-h-[88dvh]">
-        
-        {/* Top Row: Thesis Statement + Location/Availability */}
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
-          <p className="hero-quote font-sans text-xs sm:text-sm font-medium text-neutral-800 leading-relaxed max-w-[42ch]">
-            Full-Stack Software Engineer building <strong className="font-bold text-black">Next.js</strong> full-stack web apps, concurrent <strong className="font-bold text-black">Go</strong> microservices, and enterprise <strong className="font-bold text-black">Laravel</strong> backends.
-          </p>
-
-          <div className="hero-quote flex sm:flex-col sm:items-end justify-between gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-neutral-700 shrink-0">
-            <span className="font-bold text-[#B53B19] border-b border-[#B53B19]/35 pb-0.5">
-              Available for Roles
-            </span>
-            <span className="text-neutral-700">Indonesia</span>
-          </div>
-        </div>
-
-        {/* Center: Calibrated Staggered Monumental Lockup (never clips at 320px–2560px) */}
-        <h1 className="w-full my-auto py-8 sm:py-10 space-y-2 sm:space-y-3 overflow-hidden px-0.5">
-          <span className="hero-drift-left block overflow-hidden will-change-transform">
-            <span className="hero-name-line block font-syne font-black text-[clamp(2.5rem,9vw,7.4rem)] text-[#0A0A0A] tracking-[-0.03em] uppercase leading-[0.88] text-left whitespace-nowrap">
-              RAIHAN
-            </span>
-          </span>
-
-          {/* Architectural Hairline Rule */}
-          <span className="hero-editorial-rule flex items-center gap-4 py-1 sm:py-2">
-            <span className="h-[1px] flex-1 bg-black/20" aria-hidden="true" />
-            <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.25em] uppercase text-[#B53B19] font-bold shrink-0">
-              Next.js · Go · Laravel
-            </span>
-          </span>
-
-          <span className="hero-drift-right block overflow-hidden will-change-transform">
-            <span className="hero-name-line block font-syne font-black text-[clamp(2.35rem,8.4vw,6.9rem)] text-[#0A0A0A] tracking-[-0.03em] uppercase leading-[0.9] text-right whitespace-nowrap">
-              HAMDANI
-            </span>
-          </span>
-        </h1>
-
-        {/* Bottom: Action Strip & Engineering Metadata */}
-        <div className="relative z-20 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 pt-5 border-t border-black/15">
-          <div className="hero-cta flex flex-wrap items-center gap-4">
-            <a
-              href="#projects"
-              onClick={(e) => handleAnchorClick(e, "#projects")}
-              className="group px-7 py-3.5 bg-[#C94320] hover:bg-[#B03718] text-white font-mono text-xs uppercase tracking-widest font-bold rounded-sm transition-all duration-200 shadow-md active:scale-95 flex items-center gap-2.5"
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-3 sm:pt-6 pb-8 lg:pb-0">
+        {/* LAYERED MAGAZINE POSTER STAGE */}
+        <div className="relative min-h-[480px] lg:min-h-[630px] xl:min-h-[670px] flex flex-col justify-end">
+          {/* Backdrop PORTFOLIO pinned to upper poster field behind foreground cutout */}
+          <div className="relative lg:absolute lg:inset-0 flex flex-col items-center justify-start pt-1 sm:pt-2 lg:pt-1 pointer-events-none select-none overflow-hidden min-h-[280px] sm:min-h-[400px] lg:min-h-0">
+            <motion.span
+              aria-hidden="true"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.72, ease: EASE_OUT_EXPO }}
+              className="hero-backdrop-word font-poster text-[clamp(4.9rem,22.5vw,17.25rem)] leading-[0.82] tracking-[0.015em] text-[#C8161C] uppercase whitespace-nowrap text-center w-full relative z-[2]"
             >
-              <span>Explore Selected Works</span>
-              <span className="text-[11px] group-hover:translate-y-0.5 transition-transform" aria-hidden="true">↓</span>
-            </a>
-            <a
-              href={EMAIL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-3.5 font-mono text-xs uppercase tracking-widest font-bold text-[#0A0A0A] hover:opacity-70 transition-opacity flex items-center gap-2 group"
+              PORTFOLIO
+            </motion.span>
+
+            {/* Subtle Crimson Atmospheric Depth Glow Behind Portrait */}
+            <div
+              aria-hidden="true"
+              className="hidden lg:block absolute inset-x-0 bottom-8 h-[420px] bg-[radial-gradient(ellipse_44%_50%_at_50%_46%,rgba(200,22,28,0.18)_0%,transparent_72%)] z-[5]"
+            />
+
+            {/* Centered Studio Alpha-Matte Portrait overlapping PORTFOLIO lettering */}
+            <motion.div
+              initial={{ opacity: 0, y: 18, scale: 0.985 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.78, delay: 0.14, ease: EASE_OUT_EXPO }}
+              className="hero-portrait relative lg:absolute lg:inset-x-0 lg:bottom-0 flex justify-center items-end z-10 -mt-12 sm:-mt-20 lg:mt-0"
             >
-              <span>Get In Touch</span>
-              <span className="text-[10px] group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
-            </a>
+              <img
+                src="/images/raihan-cutout.png"
+                alt="Raihan Hamdani — Full-Stack Software Engineer"
+                width={520}
+                height={680}
+                loading="eager"
+                decoding="sync"
+                className="w-[225px] sm:w-[295px] lg:w-[390px] xl:w-[425px] max-h-[295px] sm:max-h-[400px] lg:max-h-[550px] xl:max-h-[590px] object-contain object-bottom"
+              />
+            </motion.div>
+
+            {/* Bottom studio void fade merging soft lower suit seamlessly into canvas */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-32 sm:h-40 lg:h-48 bg-gradient-to-t from-[#070708] via-[#070708]/75 to-transparent z-20"
+            />
           </div>
 
-          <div className="hero-meta text-left sm:text-right font-mono text-xs tracking-wider text-[#1a1a1a] space-y-1">
-            <p className="font-bold text-[11px] uppercase tracking-widest text-[#0A0A0A]">
-              Fullstack Software Engineer
-            </p>
-            <p className="text-neutral-600 text-[11px]">
-              Production Systems · Est. 2022
-            </p>
+          {/* FOREGROUND EDITORIAL OVERLAY GRID */}
+          <div className="relative z-30 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-end pt-4 lg:pt-48 lg:pb-10">
+            {/* LEFT COLUMN: Signature Greeting + Stacked Name + Role + CTA */}
+            <div className="lg:col-span-4 space-y-3.5">
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.22, ease: EASE_OUT_EXPO }}
+              >
+                <span className="font-script text-[1.95rem] sm:text-[2.35rem] leading-none text-[#F4F3F0] block mb-1">
+                  Hello, I&apos;m
+                </span>
+                <h1 className="font-poster text-[clamp(3rem,5.4vw,4.85rem)] leading-[0.86] tracking-[0.02em] text-[#F4F3F0] uppercase">
+                  <span className="block">Raihan</span>
+                  <span className="block">Hamdani</span>
+                </h1>
+              </motion.div>
+
+              <motion.p
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.28, ease: EASE_OUT_EXPO }}
+                className="font-poster text-xl sm:text-2xl tracking-[0.05em] uppercase text-[#F24A4F] leading-none pt-1"
+              >
+                Full-Stack Software Engineer
+              </motion.p>
+
+              <motion.p
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.34, ease: EASE_OUT_EXPO }}
+                className="text-xs sm:text-[13px] text-[#B8B4AE] leading-relaxed max-w-[38ch] text-pretty-body"
+              >
+                Building production Next.js 16 platforms, concurrent Go microservices, and scalable Laravel systems engineered to hold under real traffic.
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.4, ease: EASE_OUT_EXPO }}
+                className="flex flex-wrap items-center gap-3 pt-1"
+              >
+                <motion.a
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  href="#projects"
+                  onClick={handleWorksClick}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#C8161C] hover:bg-[#DC2026] text-white text-xs font-bold uppercase tracking-[0.14em] rounded-[3px] transition-colors"
+                >
+                  <span>Selected Works</span>
+                  <i className="fa-solid fa-arrow-down text-[10px]" aria-hidden="true" />
+                </motion.a>
+                <motion.a
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  href={CV_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-white/20 hover:border-white/50 text-[#F4F3F0] text-xs font-semibold uppercase tracking-[0.14em] rounded-[3px] transition-colors"
+                >
+                  <span>Curriculum Vitae</span>
+                  <i className="fa-solid fa-arrow-up-right-from-square text-[10px] text-[#A4A19B]" aria-hidden="true" />
+                </motion.a>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.5, delay: 0.46 }}
+                className="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-[#A4A19B] pt-1"
+              >
+                <i className="fa-solid fa-location-dot text-[#F24A4F] text-xs" aria-hidden="true" />
+                <span>Indonesia — Remote &amp; On-Site Ready</span>
+              </motion.div>
+            </div>
+
+            {/* CENTER SPACER FOR PORTRAIT ON DESKTOP */}
+            <div className="hidden lg:block lg:col-span-4" aria-hidden="true" />
+
+            {/* RIGHT COLUMN: Editorial Note + Real Quantitative Engineering Proof */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.34, ease: EASE_OUT_EXPO }}
+              className="lg:col-span-4 flex flex-col justify-between lg:items-end gap-8 pt-4 lg:pt-0 border-t lg:border-t-0 border-white/[0.1]"
+            >
+              <div className="flex items-start gap-2.5 max-w-[24ch] lg:text-right lg:flex-row-reverse">
+                <span
+                  aria-hidden="true"
+                  className="w-5 h-5 rounded-full border border-white/25 text-[#F4F3F0] flex items-center justify-center text-xs shrink-0 mt-0.5"
+                >
+                  +
+                </span>
+                <p className="text-xs text-[#A4A19B] leading-snug text-pretty-body">
+                  Turning complex domain logic into clean, observable software.
+                </p>
+              </div>
+
+              <dl className="grid grid-cols-3 lg:grid-cols-1 gap-4 lg:gap-4 w-full lg:w-auto lg:text-right">
+                {HERO_METRICS.map((metric) => (
+                  <div
+                    key={metric.label}
+                    className="flex flex-col lg:flex-row lg:items-center lg:justify-end gap-1 lg:gap-3"
+                  >
+                    <dt className="order-2 lg:order-1 text-[10px] uppercase tracking-[0.12em] text-[#A4A19B] leading-tight whitespace-pre-line">
+                      {metric.label}
+                    </dt>
+                    <dd className="order-1 lg:order-2 font-poster text-3xl sm:text-4xl lg:text-[2.6rem] leading-none text-[#F24A4F] tabular-nums">
+                      {metric.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </motion.div>
           </div>
         </div>
-
       </div>
     </section>
   );

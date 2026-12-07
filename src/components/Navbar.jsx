@@ -1,37 +1,31 @@
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
+import { motion, useScroll, useSpring } from "motion/react";
 import { CV_URL } from "../constants/links";
 import { scrollToSection } from "../utils/scrollToSection";
 
 const NAV_ITEMS = [
-  { label: "Home", shortLabel: "Home", href: "#home", id: "home" },
-  { label: "Profile", shortLabel: "Profile", href: "#profile", id: "profile" },
-  { label: "Stack", shortLabel: "Stack", href: "#stack", id: "stack" },
-  { label: "Works", shortLabel: "Works", href: "#projects", id: "projects" },
-  { label: "Career", shortLabel: "Career", href: "#experience", id: "experience" },
-  { label: "Contact", shortLabel: "Contact", href: "#contact", id: "contact" },
+  { label: "Works", href: "#projects", id: "projects" },
+  { label: "Experience", href: "#experience", id: "experience" },
+  { label: "Process", href: "#process", id: "process" },
+  { label: "Contact", href: "#contact", id: "contact" },
 ];
 
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
-  const [showFloatingNav, setShowFloatingNav] = useState(false);
-  const progressBarRef = useRef(null);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 280,
+    damping: 34,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY;
       const windowHeight = window.innerHeight;
       const docHeight = document.documentElement.scrollHeight;
-      const maxScroll = Math.max(1, docHeight - windowHeight);
 
-      // Update global scroll progress hairline directly on DOM node (zero re-render)
-      if (progressBarRef.current) {
-        const ratio = Math.min(1, Math.max(0, scrollY / maxScroll));
-        progressBarRef.current.style.transform = `scaleX(${ratio})`;
-      }
-
-      setShowFloatingNav(scrollY > 300);
-
-      if (scrollY < 120) {
+      if (scrollY < 140) {
         setActiveSection("home");
         return;
       }
@@ -41,8 +35,8 @@ export default function Navbar() {
         return;
       }
 
-      const triggerY = windowHeight * 0.38;
-      const sections = ["contact", "experience", "projects", "stack", "profile", "home"];
+      const triggerY = windowHeight * 0.35;
+      const sections = ["contact", "process", "experience", "projects", "home"];
 
       for (const sec of sections) {
         const el = document.getElementById(sec);
@@ -63,125 +57,96 @@ export default function Navbar() {
     e.preventDefault();
     const targetId = href.replace(/^#/, "");
     setActiveSection(targetId);
-    scrollToSection(href, { offset: targetId === "home" ? 0 : 84 });
+    scrollToSection(href, { offset: targetId === "home" ? 0 : 68 });
   };
 
   return (
-    <>
-      {/* TOP PRECISION SCROLL PROGRESS BAR */}
+    <header className="sticky top-0 z-50 w-full bg-[#070708]/92 backdrop-blur-md border-b border-white/[0.1]">
+      {/* Precision Motion spring scroll progress hairline */}
       <div
         aria-hidden="true"
-        className="fixed top-0 left-0 right-0 h-[2px] z-[120] pointer-events-none bg-transparent"
+        className="absolute top-0 left-0 right-0 h-[2px] pointer-events-none bg-transparent overflow-hidden"
       >
-        <div
-          ref={progressBarRef}
-          className="h-full w-full bg-[#D94E28] origin-left will-change-transform"
-          style={{ transform: "scaleX(0)" }}
+        <motion.div
+          className="h-full w-full bg-[#C8161C] origin-left"
+          style={{ scaleX }}
         />
       </div>
 
-      {/* 1. DESKTOP & TABLET FLOATING CAPSULE NAVBAR */}
-      <nav
-        aria-label="Floating navigation"
-        className={`hidden md:flex fixed top-5 left-1/2 -translate-x-1/2 z-[100] transition-all duration-300 ease-in-out items-center justify-between gap-4 lg:gap-8 select-none ${
-          showFloatingNav
-            ? "opacity-100 translate-y-0 pointer-events-auto"
-            : "opacity-0 -translate-y-4 pointer-events-none"
-        } bg-[#0c0c0ce8] backdrop-blur-2xl border border-white/15 py-2 px-4 lg:px-6 rounded-full shadow-[0_15px_35px_rgba(0,0,0,0.9)] max-w-[95vw]`}
-      >
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-14 flex items-center justify-between gap-4 select-none">
+        {/* Top-Left Editorial Role Mark */}
         <a
           href="#home"
           onClick={(e) => handleNavClick(e, "#home")}
-          className="flex items-center gap-2 group cursor-pointer shrink-0"
+          className="flex flex-col leading-none group shrink-0"
         >
-          <span className="w-6 h-6 rounded-full bg-white text-black font-sans text-xs font-black flex items-center justify-center">
-            RH
+          <span className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#F24A4F] group-hover:text-white transition-colors">
+            Full-Stack Engineer
           </span>
-          <span className="font-mono text-xs text-white font-bold hidden lg:inline">
-            RAIHAN
+          <span className="text-[10px] tracking-[0.14em] uppercase text-[#A4A19B] mt-0.5 hidden sm:block">
+            Next.js · Go · Laravel
           </span>
         </a>
 
-        <ul className="flex items-center gap-3 lg:gap-6 text-[11px] font-mono">
+        {/* Center Inline Editorial Links with shared Motion underline */}
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6 lg:gap-8">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
-              <li key={item.id} className="relative flex items-center">
-                <a
-                  href={item.href}
-                  aria-current={isActive ? "location" : undefined}
-                  onClick={(e) => handleNavClick(e, item.href)}
-                  className={`transition-colors duration-200 cursor-pointer uppercase tracking-wider px-1.5 py-0.5 ${
-                    isActive ? "text-white font-bold" : "text-neutral-400 hover:text-white"
-                  }`}
-                >
-                  {item.label}
-                  {isActive && (
-                    <span className="absolute -bottom-1 left-1.5 right-1.5 h-[2px] bg-[#E86642] rounded-full" />
-                  )}
-                </a>
-              </li>
+              <a
+                key={item.id}
+                href={item.href}
+                aria-current={isActive ? "location" : undefined}
+                onClick={(e) => handleNavClick(e, item.href)}
+                className={`relative py-1 text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors ${
+                  isActive ? "text-[#F4F3F0]" : "text-[#A4A19B] hover:text-[#F4F3F0]"
+                }`}
+              >
+                {item.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active-underline"
+                    aria-hidden="true"
+                    transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                    className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#C8161C]"
+                  />
+                )}
+              </a>
             );
           })}
-        </ul>
+        </nav>
 
-        <a
-          href={CV_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-1.5 pl-3 border-l border-white/15 font-mono text-[10px] text-neutral-300 hover:text-white font-bold tracking-widest uppercase shrink-0 transition-colors group whitespace-nowrap"
-          title="Download Curriculum Vitae (CV)"
-        >
-          <span className="hidden xl:inline">DOWNLOAD </span>
-          <span>CV</span>
-          <i className="fa-solid fa-arrow-down text-[9px] text-neutral-400 group-hover:text-white group-hover:translate-y-0.5 transition-all" aria-hidden="true"></i>
-        </a>
-      </nav>
-
-      {/* 2. MOBILE BOTTOM FLOATING DOCK */}
-      <nav
-        aria-label="Mobile dock navigation"
-        className={`md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-[100] transition-all duration-300 select-none ${
-          showFloatingNav
-            ? "translate-y-0 opacity-100 pointer-events-auto"
-            : "translate-y-12 opacity-0 pointer-events-none"
-        } bg-[#0c0c0cf2] backdrop-blur-2xl border border-white/15 py-1 px-1.5 rounded-full shadow-[0_12px_32px_rgba(0,0,0,0.95)] max-w-[96vw] w-fit`}
-      >
-        <ul className="flex items-center gap-0.5 font-mono text-[9px] sm:text-[10px] overflow-x-auto no-scrollbar whitespace-nowrap px-0.5">
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <li key={item.id} className="shrink-0">
-                <a
-                  href={item.href}
-                  aria-current={isActive ? "location" : undefined}
-                  onClick={(e) => handleNavClick(e, item.href)}
-                  className={`px-2 sm:px-2.5 py-1.5 rounded-full uppercase tracking-wider transition-all duration-200 block text-center whitespace-nowrap ${
-                    isActive
-                      ? "bg-[#C94320] text-white font-bold shadow-sm"
-                      : "text-neutral-400 hover:text-white"
-                  }`}
-                >
-                  {item.shortLabel}
-                </a>
-              </li>
-            );
-          })}
-          {/* Icon-only CV button */}
-          <li className="pl-1 ml-0.5 border-l border-white/15 shrink-0">
-            <a
-              href={CV_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Download CV"
-              title="Download CV"
-              className="px-1.5 py-1.5 rounded-full text-neutral-300 hover:text-white transition-colors flex items-center"
+        {/* Top-Right Status + Direct CV Action */}
+        <div className="flex items-center gap-3 sm:gap-5 shrink-0">
+          <a
+            href="#projects"
+            onClick={(e) => handleNavClick(e, "#projects")}
+            className="md:hidden text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A4A19B] hover:text-[#F4F3F0] transition-colors"
+          >
+            Works
+          </a>
+          <span className="hidden lg:inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-[#F4F3F0] font-medium">
+            <span>Available for Roles</span>
+            <span
+              aria-hidden="true"
+              className="w-4 h-4 rounded-full border border-[#F24A4F]/60 text-[#F24A4F] flex items-center justify-center text-[10px] leading-none font-bold"
             >
-              <i className="fa-solid fa-file-arrow-down text-[11px]" aria-hidden="true"></i>
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </>
+              +
+            </span>
+          </span>
+          <motion.a
+            whileHover={{ y: -1 }}
+            whileTap={{ scale: 0.97 }}
+            href={CV_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#C8161C] hover:bg-[#DC2026] text-white text-[11px] font-bold uppercase tracking-[0.14em] rounded-[3px] transition-colors whitespace-nowrap"
+          >
+            <span>Resume</span>
+            <i className="fa-solid fa-arrow-up-right-from-square text-[9px]" aria-hidden="true" />
+          </motion.a>
+        </div>
+      </div>
+    </header>
   );
 }
